@@ -7,7 +7,7 @@ ms.reviewer: bholtorf
 ms.topic: how-to
 ms.search.keywords: subcontracting, WIP, work-in-progress, transfer order, WIP ledger, WIP adjustment, multi-stage
 ms.search.form: 99001560, 99001561
-ms.date: 09/04/2026
+ms.date: 11/20/2026
 ms.service: dynamics-365-business-central
 ms.custom: bap-template
 
@@ -72,7 +72,7 @@ If the **Transfer WIP Item** field is turned on for the operation, [!INCLUDE [pr
   - For subsequent operations: The previous subcontractor's location when the WIP item is already at a subcontractor.
 - **Transfer-to location**: The current operation's subcontractor location (from the vendor card).
 
-If more than one previous operation exists (parallel routing), [!INCLUDE [prod_short](includes/prod_short.md)] creates a separate transfer order for each unique from-location and to-location combination.
+If more than one operation immediately precedes the destination operation (parallel routing), all those predecessor operations must have the same **Transfer WIP Item** setting: either all on or all off. [!INCLUDE [prod_short](includes/prod_short.md)] blocks WIP transfer creation if these settings differ. 
 
 ### How quantities are determined
 

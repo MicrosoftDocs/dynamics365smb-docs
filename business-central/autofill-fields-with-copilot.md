@@ -78,8 +78,9 @@ When you request suggestions from a field, Copilot generates suggestions only fo
 
 When you hover over or select a field that includes a suggestion, the :::image type="icon" source="media/autofill-accept.png"::: **Accept the suggestion** and :::image type="icon" source="media/autofill-discard.png"::: **Discard the suggestion** buttons appear.
 
-## Autofill fields from copied text
+## Autofill - Auto paste: Use AI to paste into forms from copied text
 
+(Available in Business Central online from update 29) 
 Use **Auto paste** to suggest field values from text that you copied from another application. For example, copy text about a customer from an email, then use **Auto paste** on the **Customer card** to suggest values for supported fields.
 
 Unlike pasting into a single field, **Auto paste** uses Copilot to match the copied information to fields on the page. Your cursor position doesn't determine which fields receive suggestions, so you don't need to select a field first.

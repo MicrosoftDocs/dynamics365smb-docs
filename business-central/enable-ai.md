@@ -5,8 +5,9 @@ author: jswymer
 ms.author: jswymer
 ms.reviewer: solsen
 ms.topic: how-to
-ms.date: 10/02/2026
+ms.date: 12/01/2026
 ms.update-cycle: 180-days
+ai-usage: ai-assisted
 ms.custom: bap-template
 ms.collection:
   - bap-ai-copilot
@@ -40,16 +41,16 @@ If any of these requirements aren't met, the feature isn't available for use.
 > The **Allow data movement** setting described in the next section applies to geographic processing for Business Central Copilot and agent capabilities that use Microsoft-managed AI resources through Business Central. It doesn't configure Microsoft Copilot tenant-level privacy, data residency, or geographic processing. For those subjects, see [Data, Privacy, and Security for Microsoft Copilot](/microsoft-365/copilot/microsoft-365-copilot-privacy).
 
 > [!IMPORTANT]
-> **GPT-5.3-chat is now the default model for agents** — From May through June, agents in [!INCLUDE [prod_short](includes/prod_short.md)] are moving to GPT-5.3-chat as the default language model for version 28 and onwards. This change rolls out gradually to environments across all regions. Environments in the UK, India, and Australia are excluded from this initial rollout and will receive the update at a later date.
+> **Custom agent models are being updated**: In late November and early December 2026, the AI models used for custom agent execution in [!INCLUDE [prod_short](includes/prod_short.md)] are being updated to GPT-5.6-Ceres and GPT-6-Luna, bringing improved quality and performance. The update rolls out gradually to environments across all regions.
 >
-> Along with this update, new model management capabilities are available:
+> You can check whether an environment has the updated models in either of these ways:
 >
-> - **Model visibility and selection in agent design experience** - Administrators can review which language model their agents use and select their preferred model from the available options in the agent configuration page.
-> - **Model control for coded agents** — New methods in the agent SDK allow developers to control model selection from code, giving programmatic control over which model a coded agent uses.
+> - On the **Agents** page, select **Related** > **Agent Models**. The **Agent Models** page shows available models, models pending obsolescence, and retired models.
+> - In the agent design experience in a sandbox environment, open the agent configuration page and select **Model** in the **Agent Model** section.
 >
-> The model update and the model selection UI as well as the new methods roll out independently. Some environments might receive GPT-5.3-chat before the model selection option appears. Copilot continues to work normally during this transition.
+> Administrators can select a preferred model from the available options in the agent configuration page. For coded agents, developers can control model selection programmatically through the agent SDK. Model updates and model-management capabilities can roll out independently. During transitions, agents continue to work with the updated model even before the selection UI reflects the change.
 >
-> To change the model for designed agents after the selection UI is available, go to the **Agents** page in Business Central. For coded agents, refer to the updated SDK documentation for the new model selection methods. For those of you who are on the journey of designing and coding agents, we highly recommend that you reevaluate your agents when the model has updated because agent behavior, as well as accuracy, might be affected. Learn more in [AI models for agents](/dynamics365/business-central/dev-itpro/ai/ai-agent-models).
+> We recommend evaluating your custom agents after their models have been updated to verify behavior and accuracy. Update their instructions if needed. You can't evaluate the new models in an environment before that environment receives the update. Learn more in [AI models for agents](/dynamics365/business-central/dev-itpro/ai/ai-agent-models).
 
 ## Prerequisites
 

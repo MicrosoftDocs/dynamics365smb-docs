@@ -1,7 +1,7 @@
 ---
 title: Payables Agent Frequently Asked Questions
 description: Learn how Payables Agent creates purchase invoices and credit memos in Business Central, including review controls, limitations, and responsible use.
-ms.date: 11/03/2026
+ms.date: 12/03/2026
 ai-usage: ai-assisted
 ms.update-cycle: 180-days
 ms.custom: 
@@ -49,6 +49,8 @@ Payables Agent handles the end-to-end process of converting vendor invoices and 
   - Recommends deferral templates when items should be deferred over time
 
   - Identifies items that match your existing inventory
+
+  - Suggests line details, such as the account, unit of measure, deferral template, and dimensions, from similar lines on purchase invoices you posted earlier. Learn more in [How the agent uses purchase history](payables-agent.md#how-the-agent-uses-purchase-history).
 
 - **Purchase order matching**: Proposes purchase order lines for invoice lines when an order is available. Business Central validates vendor, line, unit-of-measure, currency, quantity, receipt, and price conditions and allocates the invoice quantity.
 
@@ -102,7 +104,7 @@ The agent performance is monitored through user feedback and automated quality c
 
 - **Order and receipt restrictions**: Matching doesn't support **Charge (Item)** lines or order lines with prepayments. Vendor, currency, unit of measure, and line details must be compatible. Automatic receipt posting isn't available for item-tracked lines, directed put-away and pick locations, or lines with existing posted receipts. Learn more in [Match purchase invoice drafts to purchase orders](match-purchase-invoice-drafts-to-orders.md).
 
-- **Data Dependencies**: Account suggestions improve with historical transaction data. Companies with limited transaction history receive fewer automated suggestions since the agent learns from past invoices and accounting decisions.
+- **Data Dependencies**: Account suggestions improve with historical transaction data. Companies with limited transaction history receive fewer automated suggestions since the agent learns from past invoices and accounting decisions. Learn more in [How the agent uses purchase history](payables-agent.md#how-the-agent-uses-purchase-history).
 
 - **Volume limitations:** Payables Agent processes up to 100 emails and up to 500 invoices per day. PDF attachments must be 5 MB or smaller and contain a maximum of 10 pages. High-volume processing might experience delays during peak usage periods.
 

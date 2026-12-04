@@ -1,7 +1,7 @@
 ---
 title: Set Up Payables Agent in Business Central
 description: Set up Payables Agent to process vendor invoices and credit notes in Business Central. Activate the agent, configure email monitoring, and manage user access.
-ms.date: 11/03/2026
+ms.date: 12/03/2026
 ai-usage: ai-assisted
 ms.update-cycle: 180-days
 ms.topic: how-to
@@ -132,6 +132,8 @@ If you start with trial mode, the agent is already active and automatically tran
    **Configure additional fields:**
 
    Select the link to choose more fields from matched purchase invoice history to populate automatically when the agent finalizes purchase document drafts to become purchase invoice documents. This feature ensures that purchase invoice line fields that aren't visible in the purchase document draft can be populated in the same process when matched with historic data. It's the way the generic **Purchase document draft** experience supports fields from customizations and add-on apps.
+
+   The agent copies these fields only when a draft line matches a line on an earlier posted invoice that was created from a purchase document draft. Learn more in [How the agent uses purchase history](payables-agent.md#how-the-agent-uses-purchase-history).
 
    ## [Get sample invoices](#tab/samples)
 

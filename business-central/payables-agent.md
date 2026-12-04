@@ -1,7 +1,7 @@
 ---
 title: Payables Agent Overview in Business Central
 description: Payables Agent automates vendor invoice and credit note processing in Business Central. Review purchase drafts and prepare invoices and credit memos for posting.
-ms.date: 11/03/2026
+ms.date: 12/03/2026
 ms.update-cycle: 180-days
 ms.topic: overview
 ai-usage: ai-assisted
@@ -107,10 +107,40 @@ When the agent supervisor opens the vendor card, they can easily identify the fi
 
 After you select **Confirm** in the agent **Tasks** tab in the Copilot pane, the agent tries again to identify the vendor, which should now succeed because it was just created, given that you unblocked the vendor.
 
-After the agent identifies the vendor, it starts line-level processing of the document details. The agent uses different methods to draft the details. For example, it might use AI, vendor invoice history, mapping text to G/L accounts, and item references. The agent records all draft details for the vendor invoice or credit note in a **Purchase document draft** related to the **Inbound E-Document**. You can access this draft from the **Inbound E-Document** when not interacting with the agent. It's also linked in the agent **Tasks** tab of the Copilot pane when an agent supervisor is involved.
+After the agent identifies the vendor, it starts line-level processing of the document details. The agent uses different methods to draft the details. For example, it might use AI, purchase history, mapping text to G/L accounts, and item references. Learn more in [How the agent uses purchase history](#how-the-agent-uses-purchase-history). The agent records all draft details for the vendor invoice or credit note in a **Purchase document draft** related to the **Inbound E-Document**. You can access this draft from the **Inbound E-Document** when not interacting with the agent. It's also linked in the agent **Tasks** tab of the Copilot pane when an agent supervisor is involved.
 
 When an invoice references purchase orders, the agent can propose order-line matches after it identifies the vendor and invoice lines. Business Central checks whether the order lines are compatible and allocates invoice quantities to the selected lines. Lines that aren't matched continue through the existing classification and review process.
 
+### How the agent uses purchase history
+
+The agent learns from purchase invoices you posted earlier. This capability is called *historical matching*. It helps the agent suggest the same accounting treatment that you used before for similar purchases.
+
+#### Suggest line details from history
+
+After the agent identifies the vendor, it applies item references and text-to-account mappings first. For lines that are still unmatched, it uses purchase history in two steps:
+
+1. **Lines from earlier vendor invoices**: The agent looks for a matching line on an earlier invoice from the same vendor that was created from a purchase document draft and posted. It compares the vendor's product code first, and then the line description. Lines that match this way don't require AI.
+1. **AI-assisted search**: For lines that are still unmatched, the agent collects candidate lines from purchase invoices posted in the last 12 months. It compares vendor item numbers, descriptions, and similar terms. AI then selects the posted invoice line that best fits the purpose of the draft line.
+
+From the matched posted invoice line, the agent fills in the following details on the draft line, but only if they're empty:
+
+- The line type and number, such as a G/L account, an item, or an allocation account
+- The unit of measure
+- The deferral template
+- The values for global dimensions 1 and 2
+
+The agent doesn't overwrite values that were already set, for example, from an item reference. After historical matching, the agent uses AI to suggest G/L accounts for lines that are still unmatched and deferral templates for lines that don't have one.
+
+#### Review suggestions based on history
+
+On the **Purchase document draft** page, select the info tip next to an account or deferral value that the agent suggested from history. The tip explains the agent's reasoning and confidence level, and links to the posted purchase invoice the value came from. Matches on the vendor's product code or exact description have high confidence.
+
+#### Get better suggestions over time
+
+- Historical matching depends on your posting history. Companies with few posted purchase invoices get fewer suggestions from history.
+- Each time you post a purchase invoice that was created from a purchase document draft, [!INCLUDE [prod_short](includes/prod_short.md)] records the product codes and line descriptions from the vendor invoice. Later invoices from that vendor with the same lines can be matched directly, without AI.
+- Correct the draft before you finalize it. The values you post become the history that the agent uses for future documents.
+- To copy more fields from the matched posted invoice line, such as fields from extensions, use **Configure additional fields** when you set up the agent. Learn more in [Configure and activate Payables Agent](payables-agent-setup.md#activate).
 ### Review purchase order matches before finalization
 
 On the **Purchase document draft** page, review **Order line match** and **Warnings** for each line. The warnings are Business Central quantity, receipt, unit-of-measure, and price validations. They aren't AI confidence indicators.

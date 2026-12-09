@@ -6,7 +6,7 @@ ms.author: bholtorf
 ms.reviewer: bholtorf
 ms.service: dynamics-365-business-central
 ms.topic: how-to
-ms.date: 10/26/2026
+ms.date: 12/08/2026
 ms.custom: bap-template
 ---
 
@@ -258,6 +258,54 @@ If the next bank reconciliation you do is for August, consider changing the valu
 Don't use a G/L account that allows direct posting in your bank account posting group. Direct posting breaks the connection between the bank account ledger entry and the G/L account ledger entry. When you reconcile your bank account, the entries posted directly to the G/L account aren't included, which makes it difficult to complete the reconciliation.
 
 This mistake often happens when entering an opening balance for a bank account. It's important that you don't post the opening balance directly to the general ledger. Entries in the G/L account that are posted directly to the G/L account causes problems. For example, these entries might prevent you from reconciling your bank account. For foreign currency bank accounts, the entries can cause differences to accumulate after you post more bank reconciliations due to currency exchange rate adjustments. Often, you post the opening bank balance directly to the bank account, and the amount then ends up in the G/L account. Alternatively, you reverse it later against the G/L account that you use to balance the opening general ledger balance. In both cases, you must balance any direct posting to the G/L account before you start your first bank reconciliation, and especially so if the bank account is in a foreign currency.
+
+## Examples
+
+The following examples show how to reconcile a statement with no new transactions, handle an outstanding deposit, and record interest that appears on your bank statement. Use the **Bank Acc. Reconciliation** page for these examples, not the North American **Bank Rec. Worksheet** page.
+
+### Post a statement with no new transactions
+
+Your bank statement for May has no new transactions. The opening and ending balances are both $1,000. You want to keep a posted statement for May, even though there's no activity to match.
+
+1. Create a bank reconciliation for the bank account, and set **Statement Date** to May 31.
+2. Verify that **Balance Last Statement** is **1,000**, and enter **1,000** in **Statement Ending Balance**.
+3. Add a line in the **Bank Statement Lines** pane. Set **Transaction Date** to May 31, enter **No new entries** in **Description**, and leave **Statement Amount** as **0**.
+4. Choose **Test Report** to check the balances.
+5. Choose **Post**.
+
+The zero-amount line lets you post the reconciliation without matching a new bank account ledger entry. You can then review the statement on the **Bank Account Statement List** page.
+
+### Leave a deposit outstanding until it appears on the bank statement
+
+You post a customer deposit of $123 to your bank account in [!INCLUDE[prod_short](includes/prod_short.md)] in May. The deposit doesn't appear on your bank statement until June. You can complete the May reconciliation without matching the deposit.
+
+1. Fill in the May reconciliation with the transactions on the bank statement.
+2. If you use **Suggest Lines**, delete the suggested bank statement line for the $123 deposit. Leave the posted deposit unmatched in the **Bank Account Ledger Entries** pane.
+3. Match the other bank statement lines with their bank account ledger entries.
+4. Choose **Test Report**, turn on **Print Outstanding Transactions**, and preview the report.
+5. Check that the $123 deposit is included in **Outstanding Bank Transactions**, and resolve any differences on the bank statement lines.
+6. Choose **Post** when the statement balances agree and all bank statement lines are fully matched.
+
+The deposit remains outstanding. For example, if the statement ending balance is $1,000 and the deposit is the only outstanding entry, the bank account balance is $1,123. Don't add the deposit to the May statement lines just to match this balance.
+
+You can also turn on **Print Outstanding Transactions** when you print the posted **Bank Account Statement** report. When the deposit appears on the June bank statement, match it with the existing bank account ledger entry in the June reconciliation. Don't post the deposit again.
+
+### Record interest from the bank statement
+
+Your bank statement includes $5 of interest income that you didn't post in [!INCLUDE[prod_short](includes/prod_short.md)]. The statement line has a **Statement Amount** of **5** and a **Difference** of **5** because there's no bank account ledger entry to match.
+
+1. Import the interest transaction, or add it manually in the **Bank Statement Lines** pane with the date and amount from the bank statement.
+2. Select the interest line, and choose **Transfer to General Journal**.
+3. Select the general journal template and batch, and choose **OK**.
+4. Complete the journal line so that it increases the bank account by $5 and balances the amount against your interest income G/L account. Keep the same bank account and the transferred amount.
+5. Choose **Post** in the general journal.
+6. Return to the reconciliation, and refresh or reopen the page.
+7. Check that the interest line is matched and its **Difference** is **0**. If it isn't matched, use **Match Manually** to match it with the new bank account ledger entry.
+8. Use **Test Report** to check the reconciliation, and choose **Post** when all bank statement lines are fully matched and the statement balances agree.
+
+When you post the transferred journal line to the same bank account with the correct amount, [!INCLUDE[prod_short](includes/prod_short.md)] creates the bank account ledger entry and automatically matches it with the interest line. Transferring the line alone doesn't post the interest.
+
+Learn more about journal adjustments in [To create missing ledger entries to match bank statement lines](#to-create-missing-ledger-entries-to-match-bank-statement-lines).
 
 ## Related information
 

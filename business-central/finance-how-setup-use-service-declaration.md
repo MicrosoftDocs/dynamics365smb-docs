@@ -20,8 +20,8 @@ In some EU countries/regions, authorities require that businesses report the exp
 
 After you install the extension in your environment, you need to enable it.
 
-1. [!INCLUDE[open-search](includes/open-search.md)], enter **Set up an IRS 1096 feature**, and then choose the related link.
-2. Follow steps in the assisted setup guide. The most of fields are configured by default.
+1. [!INCLUDE[open-search](includes/open-search.md)], enter **Set up a service declaration**, and then choose the related link.
+2. Follow steps in the assisted setup guide. Most of the fields are configured by default.
 3. Add only **Service Transaction Types** in the second step by choosing the **Open the service transaction types page to specify the list of codes** option.
 4. Before you start, check the **Total number of codes** to understand how many service transaction types are already specified.
 5. Choose **Finish** in the last step to finish the configuration.
@@ -39,10 +39,10 @@ You can set up the extension manually, or by using a reporting file on the **Dat
     |---------|---------|
     |**Declaration No. Series**     | Specifies the number series to use to assign IDs to new records.        |
     |**Report Item Charges**  | Specifies whether item charges must be reported. If enabled, [!INCLUDE [prod_short](includes/prod_short.md)] checks the service transaction code for item charges and includes them in service declarations.        |
-    |**Sell-To/Bill-To Customer No.**     | Specifies the customer to use to compare their country code with the country code on the **Company Information** page. Only documents where these two codes are different are included in the service declaration.<br><br>* **Bill-To.**: Use the country code from the **Bill-to Customer** <br<br>* **Sell-To.**: Use the country code from the **Sell-to Customer**.        |
-    |**Buy-From/Pay-To Vendor No.**  | Specifies which vendor to use to compare their country code with the country code from the **Company Information** page. Only documents where these two codes are different are included in the service declaration.<br><br> * **Buy-From.**: Use the country code from the **Buy-From Vendor**. <br><br> * **Pay-To.**: Use the country code from the **Pay-To Vendor**.         |
+    |**Sell-To/Bill-To Customer No.**     | Specifies the customer to use to compare their country code with the country code on the **Company Information** page. Only documents where these two codes are different are included in the service declaration.<br><br>* **Bill-to/Pay-to No.**: Use the country code from the **Bill-to Customer**. <br><br>* **Sell-to/Buy-from No.**: Use the country code from the **Sell-to Customer**.        |
+    |**Buy-From/Pay-To Vendor No.**  | Specifies which vendor to use to compare their country code with the country code from the **Company Information** page. Only documents where these two codes are different are included in the service declaration.<br><br> * **Sell-to/Buy-from No.**: Use the country code from the **Buy-from Vendor**. <br><br> * **Bill-to/Pay-to No.**: Use the country code from the **Pay-to Vendor**.         |
     |**Data Exch. Def. Code**  | Specifies the data exchange definition code used to generate the exported file for the service declaration.        |
-    |**Enable Tax Registration No.**     |  Specifies whether the **Tax Registration No.** is enabled for the service declaration.       |
+    |**Enable VAT Registration No.**     |  Specifies whether the **VAT Registration No.** is enabled for the service declaration.       |
 
 3. [!INCLUDE[open-search](includes/open-search.md)], enter **Service Transaction Types**, and then choose the related link.
 4. On the lines, specify **Codes** and **Descriptions** for the service transaction types you use.
@@ -64,7 +64,7 @@ You can set up the extension manually, or by using a reporting file on the **Dat
 9. To group entries based on columns, choose the fields to use for grouping on the **Field Grouping** FastTab.
 
 > [!NOTE]
-> [!INCLUDE[prod_long](includes/prod_long.md)] comes with a preconfigured data exchange definition for **Service Declaration** for all localized countries/regioins. Learn more about creating a new data exchange definition at [Set Up Data Exchange Definitions](across-how-to-set-up-data-exchange-definitions.md).
+> [!INCLUDE[prod_long](includes/prod_long.md)] comes with a preconfigured data exchange definition for **Service Declaration** for all localized countries/regions. Learn more about creating a new data exchange definition at [Set Up Data Exchange Definitions](across-how-to-set-up-data-exchange-definitions.md).
 
 ## Other related configurations
 
@@ -107,7 +107,7 @@ Set up information related to Service Declaration for item charges:
 3. On the **General** FastTab, fill in the following fields:
     1. In the **Config. Code** field, specify the configuration code that is used to suggest lines and create files. You need to choose one as a **Service Declaration**.
     2. In the **Starting Date** and **Ending Date** fields, specify the start and end dates of the period to include in the service declaration.
-4. Choose the **Suggest lines** action to start a batch job that collects lines from documents and fills in the service declaration lines.
+4. Choose the **Suggest Lines** action to start a batch job that collects lines from documents and fills in the service declaration lines.
 
 The batch job retrieves all entries from applicable purchase and sales documents in the required period and adds them on the service declaration lines. Hover over fields in lines to read a short description.
 

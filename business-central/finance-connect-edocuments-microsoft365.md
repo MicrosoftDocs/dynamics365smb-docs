@@ -32,8 +32,8 @@ Connecting e-documents with Microsoft 365 applications requires that you set up 
 When your e-document setup is complete and you're ready to connect to a Microsoft 365 application, follow these steps:
 
 1. Choose the ![Lightbulb that opens the Tell Me feature.](media/ui-search/search_small.png "Tell me what you want to do") icon, enter **E-Document Services**, and then choose the related link.
-1. In the **Service Integration V2** field, depending on where you receive documents, choose **Outlook**, **SharePoint**, or **OneDrive**.
-1. Choose the **Setup Service Integration** action.
+1. In the **Service Integration** field, depending on where you receive documents, choose **Outlook**, **SharePoint**, or **OneDrive**.
+1. Choose the **Set up service integration** action.
 
 The steps to connect e-documents to a Microsoft 365 access point depend on the type of connector you choose.
 

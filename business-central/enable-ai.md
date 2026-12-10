@@ -5,7 +5,7 @@ author: jswymer
 ms.author: jswymer
 ms.reviewer: solsen
 ms.topic: how-to
-ms.date: 12/01/2026
+ms.date: 12/10/2026
 ms.update-cycle: 180-days
 ai-usage: ai-assisted
 ms.custom: bap-template
@@ -105,7 +105,6 @@ The following table lists the permissions needed to use the different Copilot an
 | Chat |**Copilot Sys Features** permission set or execute permission on system object 9690 **Allow Copilot Chat**. |
 |Expense Agent|Learn more in [Manage Expense Agent permissions and user access](expense-management/expense-agent-configuration-page.md#manage-agent-permissions-and-user-access).|
 |No. series suggestions|No permissions or permission sets control access to this Copilot feature. Users who can set up number series can use Copilot for assistance when the **No. series suggestions** feature is activated.  |
-| Suggest substitute items| Permission on page 7410 **Item Subst. Suggestion** and page 7411 **Item Subst. Suggestion Sub**.|
 | Summarize |**Copilot Sys Features** permission set or execute permission on system object 9680 **Allow Copilot Summary**. |
 | Map e-documents | Permission on page 6166 **E-Doc. PO Copilot Prop**. |
 | Marketing text suggestions | Permission on page 5836 **Copilot Marketing Text**. |
@@ -173,7 +172,6 @@ For other Copilot features, you're ready to try them out. Learn more in the foll
 - [Process sales quotes and orders with Sales Order Agent](sales-order-agent-process.md)
 - [Reconcile bank accounts with Copilot](bank-reconciliation-with-copilot.md)
 - [Suggest lines on sales orders with Copilot](sales-suggest-sales-lines-with-copilot.md)
-- [Suggest substitute items with Copilot](suggest-item-substitutions-copilot.md)
 - [Suggest number series with Copilot](suggest-number-series-copilot.md)
 - [Summarize with Copilot](summarize-with-copilot.md)
 
@@ -187,5 +185,4 @@ For other Copilot features, you're ready to try them out. Learn more in the foll
 [FAQ for mapping e-documents with purchase orders](faqs-map-edocuments.md)  
 [FAQ for marketing text suggestions](faqs-marketing-text.md)  
 [FAQ for sales line suggestions](faq-sales-suggest-sales-lines-with-copilot.md)  
-[FAQ for suggest substitute items](faq-suggest-item-substitutions-with-copilot.md)  
 [Marketing text suggestions overview](ai-overview.md)  

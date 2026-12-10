@@ -8,7 +8,7 @@ ms.topic: overview
 ms.collection:
   - bap-ai-copilot
   - get-started
-ms.date: 10/23/2026
+ms.date: 12/10/2026
 ms.update-cycle: 180-days
 ms.custom: bap-template
 ---
@@ -112,7 +112,6 @@ Currently, because of technical limitations, we can't offer Copilot to customers
 [Autofill with Copilot](autofill-fields-with-copilot.md)  
 [Chat with Copilot](chat-with-copilot.md)  
 [Create marketing text with Copilot](item-marketing-text.md)  
-[Find item substitutions with Copilot](suggest-item-substitutions-copilot.md)  
 [Map e-documents to purchase order lines with Copilot](map-edocuments-with-copilot.md)  
 [Payables Agent](payables-agent.md)  
 [Reconcile bank accounts with Copilot](bank-reconciliation-with-copilot.md)  

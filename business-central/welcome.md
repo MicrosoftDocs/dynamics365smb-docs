@@ -4,7 +4,7 @@ description: Learn about capabilities and work scenarios in Business Central tha
 author: jswymer
 ms.topic: concept-article
 ms.devlang: al
-ms.date: 06/17/2026
+ms.date: 12/10/2026
 ms.author: jswymer
 ms.reviewer: bholtorf
 ms.service: dynamics-365-business-central
@@ -59,7 +59,6 @@ With Copilot in [!INCLUDE [prod_short](includes/prod_short.md)], small and mediu
 | Automate the process of creating sales orders. | [Sales Order Agent](sales-order-agent.md) |
 | Get suggestions for lines to add on sales orders with Copilot. | [Suggest lines on sales orders with Copilot](sales-suggest-sales-lines-with-copilot.md) |
 | Get suggestions for number series to use in your documents. | [Suggest number series with Copilot](suggest-number-series-copilot.md) |
-| Find and assign substitute items faster. | [Suggest substitute items with Copilot](suggest-item-substitutions-copilot.md) |
 | Summarize data and content in your records using Copilot. | [Summarize with Copilot](summarize-with-copilot.md) |
 
 To learn more, go to [About Copilot in Business Central](copilot-overview.md).

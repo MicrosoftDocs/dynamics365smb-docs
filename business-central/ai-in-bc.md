@@ -5,7 +5,7 @@ author: jswymer
 ms.author: jswymer 
 ms.reviewer: jswymer
 ms.topic: overview 
-ms.date: 10/02/2026
+ms.date: 12/10/2026
 ms.custom: bap-template 
 ms.collection:
   - bap-ai-copilot
@@ -139,16 +139,7 @@ Formerly Copilot for Finance, this role-based solution for Copilot brings AI ass
 
 ## AI for inventory and supply chain management
 
-### Item substitute suggestions
-
-Copilot analyzes product data to propose good alternatives that show up when items are out of stock or discontinued. The proposals help sales and service teams keep orders moving with suitable replacements.
-
-[Video](https://www.youtube.com/watch?v=4bTtvhjPjFE&list=PL8_VXqhvJI9BQMAf1t1QRIBk_U8zABZSZ&index=8)
-
-**Learn more in:**
-
-- [Suggest substitute items with Copilot](suggest-item-substitutions-copilot.md)
-- [Responsible AI FAQ for suggest item substitutions](faq-suggest-item-substitutions-with-copilot.md)
+Use Copilot to help estimate emissions for your sustainability reporting.
 
 ### Suggest greenhouse gas emissions in sustainability journals 
 

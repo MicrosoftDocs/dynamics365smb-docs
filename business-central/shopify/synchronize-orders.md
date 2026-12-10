@@ -173,15 +173,15 @@ To automatically fill in the **Salesperson code** field for sales documents impo
 
 1. Select the ![Lightbulb that opens the Tell Me feature.](../media/ui-search/search_small.png "Tell me what you want to do") icon, enter **Shopify Shops**, and select the related link.
 1. Select the shop where you want to set up a mapping to open the **Shopify Shop Card** page.
-1. Select the **Shopify Staff Member Mapping** action.
+1. Select the **Staff Members Mapping** action.
 1. Select **Refresh** to import staff members enabled on Shopify.
 1. Enter the **Salesperson Code** for the matching salesperson in [!INCLUDE [prod_short](../includes/prod_short.md)].
 
-When you import orders from Shopify, the orders created via Shopify POS or via Draft Orders include the staff ID. If you configure the mapping on the **Shopify Staff Member Mapping** page, the connector adds the corresponding salesperson to the Shopify order and copy it to the sales document.
+When you import orders from Shopify, the orders created via Shopify POS or via Draft Orders include the staff ID. If you configure the mapping on the **Shopify Staff Member Mapping** page, the connector adds the corresponding salesperson to the Shopify order and copies it to the sales document.
 
 Known limitations:
 
-- The mapping works for B2B stores only.
+- The mapping is available only for shops on a Shopify Plus or Advanced plan, or on a development store, where the connector can access staff member data. Otherwise, the **Staff Members Mapping** action isn't shown.
 - You can't export salespersons from [!INCLUDE [prod_short](../includes/prod_short.md)] to Shopify.
 - Not used during export of posted sales invoices to Shopify.
 

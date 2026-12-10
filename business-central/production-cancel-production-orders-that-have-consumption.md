@@ -52,12 +52,12 @@ You can undo subcontracting receipts before you post them as invoiced. To do so,
 
 After you revert and correct the records, you can change the status of the production order to **Finished**. This also applies to scenarios where actual scrap occurred and there's no output to allocate the accumulated work in process (WIP).
 
-To set up this capability, turn on the **Finish Order Without Output** toggle on the **Manufacturing Setup** page.
+To set up this capability, turn on the **Allow Finishing Prod. Order with no Output** toggle on the **Manufacturing Setup** page.
 
 > [!NOTE]
 > After you turn on the toggle, you can't turn it off again. However, you can decide whether to write off WIP for each order individually.
 
-When you change the status of a released production order that has consumption or capacity ledger entries but no output, turn on the **Allow Finishing Prod. Order with no output** toggle on the **Change production order status** page.
+When you change the status of a released production order that has consumption or capacity ledger entries but no output, turn on the **Finish Order** toggle on the **Change Status on Prod. Order** page.
 
 The system posts the accumulated WIP amounts to your inventory adjustment account. Fill in the **Inventory Adjustment Account** on the **General Posting Setup** page for the entry defined by:
 

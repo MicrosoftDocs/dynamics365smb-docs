@@ -5,7 +5,7 @@ author: jswymer
 ms.author: jswymer
 ms.reviewer: jswymer
 ms.topic: how-to
-ms.date: 11/24/2026
+ms.date: 12/01/2026
 ai-usage: ai-assisted
 ms.update-cycle: 180-days
 ms.service: dynamics-365-business-central
@@ -17,7 +17,7 @@ ms.custom: bap-template
 
 [!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
 
-Copilot's autofill feature helps you by automatically filling in editable blank fields on your page. Use autofill when creating or modifying a record to get suggestions for field values that you can choose to keep or discard. These suggestions can be based on your Business Central data, AI-generated, or based on information from the web. Use **Auto paste** to get suggestions based on text that you copied to your clipboard.
+Copilot's autofill feature helps you by automatically filling in editable blank fields on your page. Use autofill when creating or modifying a record to get suggestions for field values that you can choose to keep or discard. Use **Auto paste** to get suggestions based on text that you copied to your clipboard.
 
 When Copilot generates suggestions, it only accesses the business data you can access. Copilot never saves suggestions automatically but presents them for you to decide what to keep. Copilot uses AI, and suggestions might not be correct.
 
@@ -25,48 +25,58 @@ When Copilot generates suggestions, it only accesses the business data you can a
 
 <!-- [!INCLUDE [preview-note](~/../shared-content/shared/preview-includes/preview-note-d365.md)]-->
 
+## Ways to autofill fields
+
+Copilot can suggest field values in two ways:
+
+- [Copilot icon in a field](#use-the-copilot-icon-in-a-field-to-get-suggestions): Get suggestions based on information on the page, your Business Central data, AI, or web search.
+- [Auto paste](#use-auto-paste-to-fill-fields-from-copied-text): Fill fields using information copied from an email, document, or another application.
+
 ## Prerequisites
 
-- Autofill is activated, and you have the required permissions to use it. Learn more in [Configure Copilot and agent capabilities](enable-ai.md).
+- Autofill must be activated, and you must have the required permissions to use it. Learn more in [Configure Copilot and agent capabilities](enable-ai.md).
 - To enhance suggestions with results from the web, turn on **Enable Bing Search** in the **Copilot and agent capabilities** page. Learn more in [Searching the web with Copilot](ai-search-web-copilot.md).
-- To use **Auto paste**, allow Business Central to read the clipboard in your browser.
+- To use **Auto paste**, allow Business Central to read the clipboard in your browser. Most browsers prompt you to allow access the first time you use **Auto paste**, as described in [Use Auto paste to fill fields from copied text](#use-auto-paste-to-fill-fields-from-copied-text). If no prompt appears, refer to your browser's documentation for instructions on allowing clipboard access in the browser's site settings.
 
 ## Supported languages
 
 [!INCLUDE[copilot-language-support-en-only](includes/copilot-language-support-en-only.md)]
 
-## Availability
+<a name="availability"></a>
 
-### Where the autofill feature is available
+## Supported pages and fields
 
-The autofill feature is available on card and document pages, like a **Customer card** or a **Sales Order**, and only on editable fields in FastTabs on these pages, except for the fields listed in the following section.
+You can use autofill on editable fields in FastTabs on card and document pages, such as the **Customer Card** and **Sales Order** pages. This support includes fields that add-on apps (extensions) add to FastTabs.
 
-> [!NOTE]  
-> Autofill works on editable fields in FastTabs added to card and document pages by add-on apps (extensions).
+Unsupported pages and dialogs:
 
-### Where the autofill feature isn't available
-
-The autofill feature isn't available on these types of pages:
-
-- List pages like **Customers** and **Sales Orders**.
-- Worksheet pages like the **Put-away Worksheet**.
-- Setup pages, like **Company information** and **General Ledger Setup**, and assisted setup pages, like **Set up sales tax** and **Set up outgoing email**.
+- List pages, such as **Customers** and **Sales Orders**.
+- Worksheet pages, such as **Put-away Worksheet**.
+- Setup pages, such as **Company Information** and **General Ledger Setup**.
+- Assisted setup pages, such as **Set up sales tax** and **Set up outgoing email**.
 - Task dialogs.
 
-The autofill feature isn't available on these fields regardless of the page type:
+Unsupported fields and controls:
 
 - Noneditable fields.
 - Fields in the FactBox pane.
-- Fields in rows and columns.
+- Fields listed in rows, such as lines on document pages.
 - Multiline text fields.
-- Masked fields like passwords and secrets.
-- Date and time fields, except when using **Auto paste**.
-- Currency code fields, except when using **Auto paste**.
-- Fields that uniquely identify a record like IDs and numbers from a series.
-- Certain fields depending on your Business Central environment settings. For example, Copilot can't make suggestions for address fields until your admin enables Bing Search with Copilot.
+- Masked fields, such as password and secret fields.
+- Fields that uniquely identify a record, such as IDs and numbers assigned from a number series.
 - Toggle switches.
 
-## Use autofill on fields
+Fields with conditional support:
+
+- **Date, time, and currency code fields**: Autofill supports these fields only when you use **Auto paste**.
+- **Fields that use web information**: Some suggestions depend on your Business Central environment settings. For example, Copilot can use information from the web to suggest address values only when your admin turns on **Enable Bing Search** on the **Copilot and agent capabilities** page.
+
+<a name="use-autofill-on-fields"></a>
+<a name="get-suggestions-from-a-field"></a>
+
+## Use the Copilot icon in a field to get suggestions
+
+Use the Copilot icon in a field to get suggested values based on the record's context. You don't need to copy text to your clipboard.
 
 Open the page for editing, select a field, and then select the :::image type="icon" source="media/copilot-star-unfilled.png"::: **Suggest a value for this field and related fields** icon or press <kbd>Alt</kbd>+<kbd>I</kbd>. If the icon doesn't appear, this way of requesting suggestions isn't available for the field, so try another field. Date and time fields and currency code fields can receive suggestions from **Auto paste**, but don't offer this icon or shortcut.
 
@@ -76,24 +86,26 @@ When you request suggestions from a field, Copilot generates suggestions only fo
 
 :::image type="content" source="media/autofill-suggested-value-field.svg" alt-text="Shows a suggested field with the accept and discard buttons.":::
 
-When you hover over or select a field that includes a suggestion, the :::image type="icon" source="media/autofill-accept.png"::: **Accept the suggestion** and :::image type="icon" source="media/autofill-discard.png"::: **Discard the suggestion** buttons appear.
+<a name="autopaste"></a>
 
-## Autofill - Auto paste: Use AI to paste into forms from copied text
+## Use Auto paste to fill fields from copied text
 
-(Available in Business Central online from update 29) 
 Use **Auto paste** to suggest field values from text that you copied from another application. For example, copy text about a customer from an email, then use **Auto paste** on the **Customer card** to suggest values for supported fields.
 
 Unlike pasting into a single field, **Auto paste** uses Copilot to match the copied information to fields on the page. Your cursor position doesn't determine which fields receive suggestions, so you don't need to select a field first.
-
-**Auto paste** can suggest values for date and time fields and currency code fields. It can also suggest values for eligible fields in collapsed FastTabs and fields normally revealed by **Show more**. Expand the FastTabs or select **Show more** to review those suggestions.
 
 1. Copy the text that you want to use.
 1. Open a supported card or document page to create or edit a record.
 1. In the page header, select the clipboard button. Its label or tooltip is :::image type="icon" source="media/autofill-clipboard-ready-icon.png"::: **Auto paste ready** when clipboard access is allowed, or :::image type="icon" source="media/autofill-clipboard-access-required-icon.png"::: **Clipboard access required** when access hasn't been allowed.
 1. If prompted, allow clipboard access in your browser. After access is granted, select **Auto paste ready** again to open the **Clipboard** pane.
+
+   :::image type="content" source="media/auto-paste-clip.svg" alt-text="Screenshot of the Clipboard pane with copied text and the Auto paste button.":::
+
 1. Review the copied text in the **Clipboard** pane, then select **Auto paste**.
 
-Copilot displays the suggested values in the fields for you to review. Suggestions aren't saved until you accept them. Learn more in [Review suggestions](#review-suggestions).
+Copilot displays the suggested values in the fields. Learn more in [Review and manage suggestions](#review-and-manage-suggestions).
+
+**Auto paste** can suggest values for eligible fields in collapsed FastTabs and fields normally revealed by **Show more**. Expand the FastTabs or select **Show more** to review those suggestions.
 
 > [!TIP]
 > If the page header is too narrow to show the clipboard button, open the page header's context menu and select **Auto paste**.
@@ -104,16 +116,13 @@ The **Clipboard** pane has a **Show content** toggle that shows or hides the cop
 
 If you previously blocked clipboard access, change the clipboard permission for Business Central in your browser's site settings. The clipboard button continues to show **Clipboard access required** until access is allowed. The permission prompt and available settings depend on your browser.
 
-## Troubleshoot autofill with Copilot
+<a name="review-suggestions"></a>
 
-- **The Copilot icon doesn't appear**: Ensure the page is open for editing and that autofill is activated with the required permissions. Check [Prerequisites](#prerequisites) and [Availability](#availability). Date and time fields and currency code fields support **Auto paste**, but don't offer the field-level Copilot icon.
-- **Copilot is already working**: You can't start another autofill request while Copilot is generating suggestions for the page. Wait for the request to finish, then review and accept or discard its suggestions before starting another request.
-- **A field has no suggestion**: Copilot might not find a suitable value, or the field might not support autofill. Check the field restrictions in [Availability](#availability). When you request suggestions from a field, only fields in that FastTab are considered.
-- **There's nothing to paste with Auto paste**: **Auto paste ready** means that clipboard access is allowed, not that the clipboard contains usable text. If the clipboard is empty or contains only unsupported content, such as an image, the pane shows "There's nothing on the clipboard that can be pasted here." Copy text and reopen the pane.
+## Review and manage suggestions
 
-## Review suggestions
+Whether you use the Copilot icon in a field or **Auto paste**, review the suggestion for each field and take appropriate action. Suggestions aren't saved until you accept them.
 
-Review the suggestion for each field and take appropriate action. Suggestions aren't saved until you accept them.
+When you hover over or select a field that includes a suggestion, the :::image type="icon" source="media/autofill-accept.png"::: **Accept the suggestion** and :::image type="icon" source="media/autofill-discard.png"::: **Discard the suggestion** buttons appear.
 
 - To learn more about a suggestion, select the :::image type="icon" source="media/autofill-info.png"::: **Show details** icon next to the field, or press <kbd>Alt</kbd>+<kbd>Up arrow</kbd>. The details include the source of the suggestion, like the most frequently or recently used value, or **Clipboard**. Use the thumbs-up and thumbs-down icons to give feedback.
 
@@ -132,7 +141,7 @@ When you leave the page while there are unaccepted suggestions, Copilot asks you
 
 [!INCLUDE[autofill-suggestions-source](includes/autofill-suggestions-source.md)]
 
-## About web search
+### About web search
 
 > [!IMPORTANT]
 > Copilot can autofill with suggestions from the web from update 26.4 onwards, initially in Sandbox environments only.
@@ -149,6 +158,13 @@ For example, when you enter information in Business Central about a vendor, Copi
 Business Central offers many other features that reduce data entry, such as customer templates and business process settings that default values. On some pages, for example, when you specify the value for a field, Business Central validates and automatically sets related fields, like zip code, and country/region. Unlike Copilot, these features don't use AI, and values are saved immediately.
 
 If both Copilot and another feature set a value for the same field, the other feature's value overrides and discards Copilot's suggestion.
+
+## Troubleshoot autofill with Copilot
+
+- **The Copilot icon doesn't appear**: Ensure the page is open for editing and that autofill is activated with the required permissions. Check [Prerequisites](#prerequisites) and [Supported pages and fields](#supported-pages-and-fields). Date and time fields and currency code fields support **Auto paste**, but don't offer the field-level Copilot icon.
+- **Copilot is already working**: You can't start another autofill request while Copilot is generating suggestions for the page. Wait for the request to finish, then review and accept or discard its suggestions before starting another request.
+- **A field has no suggestion**: Copilot might not find a suitable value, or the field might not support autofill. Check the field restrictions in [Supported pages and fields](#supported-pages-and-fields). When you request suggestions from a field, only fields in that FastTab are considered.
+- **There's nothing to paste with Auto paste**: **Auto paste ready** means that clipboard access is allowed, not that the clipboard contains usable text. If the clipboard is empty or contains only unsupported content, such as an image, the pane shows "There's nothing on the clipboard that can be pasted here." Copy text and reopen the pane.
 
 ## Related information
 

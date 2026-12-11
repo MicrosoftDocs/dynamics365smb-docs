@@ -1375,6 +1375,7 @@ ms.service: dynamics-365-business-central
 ## Online store with Shopify
 ### [Shopify connector overview](shopify/shopify-connector-overview.md)
 ### [Get started with the Shopify connector](shopify/get-started.md)
+#### [Adopt Business Central for your existing Shopify business](shopify/adopt-business-central.md)
 #### [Create and set up a Shopify account](shopify/shopify-account.md)
 ### [Synchronize items with Shopify](shopify/synchronize-items.md)
 ### [Synchronize prices with Shopify](shopify/synchronize-prices.md)

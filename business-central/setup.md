@@ -4,7 +4,7 @@ description: Read an overview of the tasks necessary to set up, initialize, and 
 author: brentholtorf
 ms.topic: overview
 ms.search.keywords: configure, initialize
-ms.date: 04/07/2026
+ms.date: 11/25/2026
 ms.author: bholtorf
 ms.service: dynamics-365-business-central
 ms.reviewer: bholtorf
@@ -108,6 +108,7 @@ If you migrate from other systems, you can transfer information such as customer
 | --- | --- |
 |Transfer customers, vendors, inventory, and bank accounts information from another system into [!INCLUDE[prod_short](includes/prod_short.md)]|[Importing Business Data from Other Finance Systems](across-import-data-configuration-packages.md).|
 |Use dedicated QuickBooks migration guides.|[Changing from a QuickBooks App to Business Central](across-quickbooks-to-business-edition.md)|
+|Add business management capabilities to your existing Shopify business while keeping Shopify as your storefront.|[Adopt Business Central for your existing Shopify business](shopify/adopt-business-central.md)|
 
 ## Related information
 

@@ -6,9 +6,10 @@ ms.author: andreipa
 ms.reviewer: bholtorf
 ms.topic: overview
 ms.search.keywords:
-ms.date: 09/24/2026
+ms.date: 12/08/2026
 ms.service: dynamics-365-business-central
 ms.custom: bap-template
+ai-usage: ai-assisted
 ---
 
 # Shopify Connector overview
@@ -59,6 +60,7 @@ The following table describes a sequence of tasks related to setting up and runn
 
 |**To**|**See**|  
 |------------|-------------|  
+| Plan how to add [!INCLUDE [prod_short](../includes/prod_short.md)] to your existing Shopify business and choose which processes to manage in each system.| [Adopt Business Central for your existing Shopify business](adopt-business-central.md)|
 | Connect [!INCLUDE [prod_short](../includes/prod_short.md)] to the Shopify online store.| [Get started with the Shopify connector](get-started.md)|
 | Set up and run synchronizations of items between Shopify and [!INCLUDE [prod_short](../includes/prod_short.md)]. | [Synchronize items with Shopify](synchronize-items.md)|
 | Send inventory levels to Shopify.|[Synchronize inventory with Shopify](synchronize-inventory.md)|

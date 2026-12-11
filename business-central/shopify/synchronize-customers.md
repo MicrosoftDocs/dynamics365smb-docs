@@ -4,7 +4,7 @@ description: Import customers and companies from or export to Shopify.
 author: brentholtorf
 ms.author: bholtorf
 ms.reviewer: bholtorf
-ms.date: 10/14/2026
+ms.date: 12/01/2026
 ms.topic: how-to
 ms.service: dynamics-365-business-central
 ms.search.form: 30105, 30106, 30107, 30108, 30109, 
@@ -193,7 +193,7 @@ When you export a customer as a Shopify company, the **Company ID** field is fil
 |------|-----------|
 |**Can update Shopify Companies**| Enable this option if you want to generate updates later from Business Central for companies that already exist in Shopify.|
 |**Default Contact Permissions**| Specify which permissions must be assigned to the main contact; you can choose between **None**, **Ordering only**, and **Location admin**.|
-|**Auto Create B2B Catalog**| Enable this option if you want to create a catalog that includes all products. A catalog is created for each exported company. When you export a customer as a Shopify company, if you configured the Shopify Connector to create a catalog, the **Customer No.** field is filled in for the catalog. This value ensures that the connector uses the specific customer to calculate prices, which eliminates the need to fill in the **Customer Price Group**, **Customer Discount Group**, and **Allow Line Discount** fields. You just need to turn on the **Sync Prices** toggle and select **Sync Prices** to start synchronizing catalog prices so that your customers get consistent pricing in Shopify and [!INCLUDE [prod_short](../includes/prod_short.md)]. For more information, see [Sync prices for B2B Catalog](synchronize-prices.md#sync-prices-for-b2b-catalog)|
+|**Auto Create B2B Catalog**| Enable this option if you want to create a catalog that includes all products. The connector creates a catalog for each exported company and fills in the **Customer No.** field so that the catalog uses that customer's pricing context. Turn on the **Sync Prices** toggle and choose the **Sync Prices** action to publish the calculated prices. Before you enable synchronization, review the calculation conditions and catalog settings in [Price synchronization for B2B](synchronize-prices.md#price-synchronization-for-b2b).|
 |**Company Tax ID Mapping**| Specifies if company tax details are stored in the **Registration Number** or the **VAT Registration No.** field.|
 
 The Company Location feature in Shopify allows merchants to define default payment terms. When you export customer information as a Shopify company, payment term details transfer to Shopify and are stored in the default company location if:

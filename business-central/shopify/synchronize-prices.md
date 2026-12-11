@@ -1,7 +1,7 @@
 ---
 title: Synchronize prices with Shopify
 description: Set up and manage price synchronization between Business Central and Shopify, including B2B pricing, market-specific pricing, and how tax settings affect exported prices.
-ms.date: 09/04/2026
+ms.date: 12/08/2026
 ms.topic: how-to
 ms.search.form: 30126, 30127, 30159, 30174
 author: brentholtorf
@@ -9,9 +9,10 @@ ms.author: bholtorf
 ms.reviewer: bholtorf
 ms.service: dynamics-365-business-central
 ms.custom: bap-template
+ai-usage: ai-assisted
 ---
 
-# Synchronize Prices with Shopify
+# Synchronize prices with Shopify
 
 This article explains how to configure price synchronization between [!INCLUDE[prod_short](../includes/prod_short.md)] and Shopify, and how various tax settings in Shopify affect storefront prices. It covers domestic and international pricing scenarios, B2B catalogs, and market-specific pricing.
 
@@ -22,13 +23,20 @@ For information about how taxes are handled on imported Shopify orders, go to [T
 
 ## Price synchronization overview
 
-The Shopify Connector allows you to sync product pricing to your Shopify store. 
+The Shopify Connector allows you to sync product pricing to your Shopify store.
 
 It can send both the main selling price (shown as **Price** in Shopify) and the original, non-discounted price (displayed as **Compare at Price**) to the Shopify Product (Shopify Variant) pages.
 
+The connector creates a temporary sales quote to calculate each price for a quantity of 1 in the unit of measure configured for each Shopify product variant. The calculation uses standard price calculation logic and the work date in [!INCLUDE[prod_short](../includes/prod_short.md)].
+
+> [!NOTE]
+> The connector exports calculated prices. It doesn't export quantity breaks or future price schedules as Shopify rules.
+
 If you use Markets in Shopify, which can represent different countries/regions, B2B companies, or POS locations - you can link product catalogs to these markets and sync market-specific prices through the connector. Learn more at [Synchronize market-specific prices with Shopify](#synchronize-market-specific-prices-with-shopify).
 
-For Shopify PLUS merchants, there is an additional option to connect catalogs to company locations, making it easier to manage B2B pricing scenarios. Learn more at [Synchronize market-specific prices with Shopify](#synchronize-market-specific-prices-with-shopify).
+Shopify Plus merchants can also assign catalogs directly to company locations for B2B pricing. Learn more in [Price synchronization for B2B](#price-synchronization-for-b2b).
+
+Schedule price synchronization when published prices need to change. Learn more in [Schedule recurring tasks](background.md#to-schedule-recurring-tasks).
 
 ## Sync prices to the Shopify products page
 
@@ -52,27 +60,26 @@ To export prices for synchronized items do following:
 > There are a few things to note about price calculations and synchronization.
 >
 > * When it determines a price, [!INCLUDE[prod_short](../includes/prod_short.md)] uses the "lowest price" logic. However, the lowest price logic ignores the unit price defined on the item card if a price is defined in the price group. This is true even if the unit price from the item card price is lower.
-> * To calculate prices, the connector creates a temporary sales quote for the item with a quantity of 1, and uses standard price calculation logic. Only prices and discounts that are applicable for quantity 1 are used. You can't export different prices or discounts based on quantity.
 > * The connector sends a request to update prices in Shopify if the price in [!INCLUDE[prod_short](../includes/prod_short.md)] changed. For example, if you synchronized products and prices and then changed a price in Shopify, choosing the **Sync Prices to Shopify** action doesn't affect the price in the Shopify because the new price calculated by the connector is the same as the price stored in the Shopify Variant from the previous sync. 
 > * If there are 100 or more prices to be updated, the connector executes update asynchronously. You can check the status of the synchronization in the **Shopify Bulk Operations** page.
 > * If you run the sync in the foreground and items are skipped (for example, because they're blocked or sales-blocked), a notification appears. Choose **View Skipped Records** to see the details. If you run the price sync from the job queue, the task completes successfully even when items are skipped. The job queue doesn't show a warning. To verify whether items were skipped, open the **Shopify Skipped Records** page and check for recent entries.
 
 ## Price synchronization for B2B
 
-[!INCLUDE [shopify-preview](../includes/shopify-preview.md)]
+This section describes catalogs assigned directly to company locations, which require Shopify Plus. For catalogs assigned through B2B markets, use [Synchronize market-specific prices with Shopify](#synchronize-market-specific-prices-with-shopify). Learn more about current plan requirements in [Shopify B2B features by plan](https://help.shopify.com/en/manual/b2b/getting-started/plan-features).
 
 If you use Shopify B2B, you can configure the Connector to synchronize prices for Shopify Catalogs linked to B2B customers.
 
 ### Synchronize B2B catalogs from the Shopify
 
-1. Select the ![Lightbulb that opens the Tell Me feature.](../media/ui-search/search_small.png "Tell me what you want to do") icon, enter **Shopify B2B Catalogs**, and select the related link.
-2. Select **Get Catalogs**.
+1. Choose the ![Lightbulb that opens the Tell Me feature.](../media/ui-search/search_small.png "Tell me what you want to do") icon, enter **Shopify B2B Catalogs**, and choose the related link.
+2. Choose the **Get Catalogs** action.
 
 You can only access catalogs linked to B2B companies. To learn more, go to [B2B Companies](synchronize-customers.md#b2b-companies). Note that catalogs in [!INCLUDE[prod_short](../includes/prod_short.md)] don't contain information about products. You manage catalog content in Shopify Admin.
 
 ### Sync prices for B2B Catalog
 
-1. Select the ![Lightbulb that opens the Tell Me feature.](../media/ui-search/search_small.png "Tell me what you want to do") icon, enter **Shopify B2B Catalogs**, and select the related link.
+1. Choose the ![Lightbulb that opens the Tell Me feature.](../media/ui-search/search_small.png "Tell me what you want to do") icon, enter **Shopify B2B Catalogs**, and choose the related link.
 2. Select the entry for which to define and export prices, and then fill in the fields as necessary.
 
    You can use two strategies. One is the default strategy, where you can use settings similar to the ones for synchronizing the **Price** and **Compare at Price** fields for Shopify products (Shopify variant). The following table describes settings for the default strategy.
@@ -85,11 +92,15 @@ You can only access catalogs linked to B2B companies. To learn more, go to [B2B 
    |**Prices including VAT**|Specifies whether price calculations for Shopify include VAT. Learn more at [Pricing and taxes](#pricing-and-taxes).|
    |**VAT Business Posting Group**|Only needed if you want to include taxes into price. Here you can specify which VAT business posting group is used to calculate prices with taxes in Shopify. Use your group for domestic customers. Learn more at [Pricing and taxes](#pricing-and-taxes).|
    
-   The second strategy is to use the **Customer No.** field. In this case, the connector uses the customer to calculate the price. It ignores other values defined in the Shopify Catalog entry, and uses the **Customer Price Group**, **Customer Discount Group**, and **Allow Line Discount** fields from the customer card. Use personalization to add the **Customer No.** field to the **Shopify Catalog** page.
+   To calculate catalog prices by using a customer's pricing settings, fill in the **Customer No.** field. The connector uses the customer's **Customer Price Group**, **Customer Discount Group**, and line-discount setting instead of those settings on the catalog entry. The catalog's currency and tax settings still apply. Use personalization to add the **Customer No.** field to the **Shopify B2B Catalogs** page.
 
-4. After you enter the settings, turn on the **Sync Prices** toggle and choose **Sync Prices** action to start synchronizing catalog prices.
+3. After you enter the settings, turn on the **Sync Prices** toggle and choose the **Sync Prices** action to start synchronizing catalog prices.
 
 When the same direct company catalog appears in more than one entry, only one entry can synchronize prices. If you turn on **Sync Prices** for another entry, the connector offers to turn off the setting on the other entries. Use a market catalog when you want to assign one catalog to multiple B2B companies and synchronize one set of prices.
+
+Shopify determines which catalog applies when a buyer has access to overlapping catalogs.
+
+A catalog provides one set of prices to its audience. It doesn't calculate a different price for every customer who can access it. When synchronization writes a fixed variant price, that price overrides the catalog's overall percentage adjustment in Shopify. Shopify doesn't apply the percentage adjustment again to reduce that fixed price.
 
 ## Synchronize market-specific prices with Shopify
 

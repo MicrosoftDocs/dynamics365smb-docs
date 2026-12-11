@@ -1,15 +1,15 @@
 ---
 author: jswymer
 ms.topic: include
-ms.date: 11/24/2026
+ms.date: 12/01/2026
 ai-usage: ai-assisted
 ms.author: jswymer
 ms.service: dynamics-365-business-central
 ms.reviewer: jswymer
 ---
-When you ask Copilot to autofill from a field on a page in Business Central, it suggests values for supported fields within a field group (FastTab). When you use **Auto paste**, Copilot bases its suggestions on text that you copied to your clipboard. These suggestions aren't always AI-generated. Copilot uses various mechanisms described in the following table to provide suggestions for each field.
+When you request suggestions from a field, Copilot uses information about the page and its fields, along with values already entered on the page, as context. If the selected field already contains a value, Copilot can use that value as a starting point for suggestions.
 
-Regardless of whether the suggested value is AI-generated, Copilot always uses AI to determine the applicable mechanisms and whether the suggestion is sufficiently relevant in the context of the record. 
+Copilot uses the mechanisms in the following table to provide suggestions. Suggested values aren't always AI-generated. However, Copilot always uses AI to determine which mechanisms apply and whether a suggestion is sufficiently relevant to the record.
 
 |Mechanism|Description|
 |-|-|

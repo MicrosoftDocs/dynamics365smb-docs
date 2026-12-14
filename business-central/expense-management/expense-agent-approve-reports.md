@@ -3,7 +3,7 @@ title: Approve Expense Reports and Travel Requests
 description: Review expense reports, policy results, and planned travel in Expense Agent. Approve reports and travel requests or send them back with comments.
 author: jswymer
 ms.topic: how-to
-ms.date: 11/04/2026
+ms.date: 12/03/2026
 ms.author: jswymer
 ms.service: dynamics-365-business-central
 ms.reviewer: solsen
@@ -17,40 +17,33 @@ ms.collection:
 
 [!INCLUDE [online_only](../includes/online_only.md)]
 
-[!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
-
 As an approver, you review expense reports that employees submit. In the web app, you can approve a report or send it back to the employee with comments if something needs attention. For reports that require interim approval, use [!INCLUDE[prod_short](../includes/prod_short.md)] instead, as described in [Understand interim approval](#understand-interim-approval).
 
 When the connected Business Central environment supports travel requests, you also review planned trips in the same approval queue. A travel request asks for approval before spending. An expense report asks for approval of the actual expenses.
-
-[!INCLUDE [preview-note](~/../shared-content/shared/preview-includes/production-ready-preview-dynamics365.md)]
 
 ## Review a submitted expense report
 
 1. Open Expense Agent and go to the **For my approval** tab.
 1. Select the expense report you want to review.
-1. Review the report lines, including amounts, categories, and any attached receipts.
+1. Review the report lines, including amounts, categories, and any attached receipts or lost-receipt declarations.
 1. If the report shows a compliance warning, select the warning to open **These expenses need your review**. Select an expense to open its details, and then review the status and policy issue explanations in the **Summary** section.
 
 > [!TIP]
 > The report-level compliance warning appears only when one or more expenses need attention. When all expenses are compliant, the warning isn't shown to approvers.
 
+### Review lost-receipt declarations
+
+A **No Receipt Declaration** PDF is replacement proof, not an original receipt. Open the attachment and review the expense details, the reason the original receipt is unavailable, and the employee's certification before deciding whether to approve the report.
+
+Business Central records a lost-receipt expense as **Non-Compliant**. The app can show a receipt check as **Compliant** once a declaration is attached. That badge doesn't approve the expense or turn the declaration into an original receipt. A report containing a lost-receipt declaration must be approved before it can be posted.
+
+An expense marked **Receipt not needed** is a different case: the category and amount qualify for a receipt exemption, so no declaration is required. Learn more in [Configure receipt requirements and limits](expense-management-categories-rules.md#configure-receipt-requirements-and-limits).
+
 ## Understand interim approval
 
-Interim approval adds a review step before final approval. When you enable Expense Agent, you can assign an interim approver in [!INCLUDE[prod_short](../includes/prod_short.md)] after the report is submitted. The interim approver must be different from the report's expense user and the final approver.
+Interim approval adds a review step before final approval. The web and mobile apps don't currently support the complete interim approval flow. Assign interim approvers and complete both approval stages in [!INCLUDE[prod_short](../includes/prod_short.md)]. The app procedures in this article apply to reports without an interim approver.
 
-> [!IMPORTANT]
-> The web and mobile apps don't currently support the complete interim approval flow. Assign interim approvers and complete both approval stages in [!INCLUDE[prod_short](../includes/prod_short.md)]. The web app procedures in this article apply to reports without an interim approver.
-
-In [!INCLUDE[prod_short](../includes/prod_short.md)], a report with an interim approver follows this flow:
-
-1. The report is submitted and waits for the interim approver.
-1. The interim approver reviews the report and selects **Approve**.
-1. The report status changes to **Interim Approved** and waits for the final approver.
-1. The final approver reviews the report and selects **Approve**.
-1. The report status changes to **Approved**.
-
-The interim approver can't give final approval. After the report has the **Interim Approved** status, only the current final approver can approve or reject it. Learn how to assign an interim approver and process both stages in [Review and approve expense reports](expense-management-approve-reports.md).
+Learn more in [Assign an interim approver](expense-management-approve-reports.md#assign-an-interim-approver).
 
 ## Approve an expense report
 
@@ -60,6 +53,8 @@ The interim approver can't give final approval. After the report has the **Inter
 1. In the confirmation dialog, review the expense count and total amount, and then select **Approve**.
 
 For a report without an interim approver, approval changes the status to **Approved**, and the employee is notified. After final approval, the report moves from the employee's **Submitted** tab to their **Approved** tab. Interim approval alone doesn't complete approval or make the report ready for posting.
+
+Learn more in [Understand expense report approval flows and statuses](expense-management-approval-flows.md).
 
 ## Approve a report with policy issues
 
@@ -100,6 +95,8 @@ Travel requests appear alongside expense reports in **For my approval** in the w
 1. If you send the request back, enter a comment explaining what needs to change and confirm **Send back**. If an approval confirmation is shown, review the estimated total and confirm **Approve**.
 
 Approval changes the request to **Approved**. Business Central creates linked expense reports for the travelers. Sending the request back makes it editable again and preserves your comments so the employee can revise and resubmit it.
+
+If the request includes per diem, each newly created report receives a calculated per diem line. Existing reports aren't changed. Missing per diem rules or daily rates can block approval. Ask your administrator to correct the setup, and then try again. Learn more in [A travel request can't be approved because of per diem setup](expense-agent-troubleshoot.md#a-travel-request-cant-be-approved-because-of-per-diem-setup).
 
 Approving travel doesn't approve the resulting expense reports. Those reports go through the usual expense review after employees add and submit their actual expenses.
 

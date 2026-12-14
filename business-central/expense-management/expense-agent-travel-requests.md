@@ -3,7 +3,7 @@ title: Create and Submit Travel Requests in Expense Agent
 description: Plan a business trip in Expense Agent, estimate costs, add travelers and per diem details, and submit a travel request before you incur expenses.
 author: jswymer
 ms.topic: how-to
-ms.date: 11/04/2026
+ms.date: 11/19/2026
 ms.author: jswymer
 ms.service: dynamics-365-business-central
 ms.reviewer: solsen
@@ -17,11 +17,7 @@ ms.collection:
 
 [!INCLUDE [online_only](../includes/online_only.md)]
 
-[!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
-
 Use a travel request to get approval for a business trip before you incur expenses. In Expense Agent, you can describe the trip, add travelers, estimate costs, and include per diem details. When the request is approved, [!INCLUDE [prod_short](../includes/prod_short.md)] creates linked expense reports for recording the trip's expenses.
-
-[!INCLUDE [preview-note](~/../shared-content/shared/preview-includes/production-ready-preview-dynamics365.md)]
 
 ## Before you start
 
@@ -39,6 +35,8 @@ You need an expense user record and an assigned approver to submit a request. An
 1. If the trip includes per diem allowances, open the **Per diem allowance** tab, select the **Per diem location**, and enter the **Departure time** and **Return time**. The times apply to the expected start and end dates.
 1. On the **Estimated expenses** tab, select **Add estimated expense** and complete the cost details. Add at least one estimate, as described in [Add estimated costs](#add-estimated-costs).
 1. To save without submitting, select **Create draft**. To send the request for approval now, open the menu next to **Create draft** and select **Submit**.
+
+The per diem location list includes locations with a rule for an active per diem category. The rule must be effective on the trip start date before you can submit the request. If no suitable location is available, ask your administrator to [set up per diem rates](expense-management-per-diem-mileage.md#configure-per-diem-rates).
 
 [!INCLUDE [prod_short](../includes/prod_short.md)] records you as the requester and adds you as a traveler. **Total amount** is calculated from the estimates after the request is created. You don't enter the total directly.
 
@@ -91,6 +89,8 @@ To save your changes for later, select **Save** instead of **Resubmit**. When yo
 ## Record expenses after travel approval
 
 When the approver approves a request, [!INCLUDE [prod_short](../includes/prod_short.md)] creates linked expense reports for the travelers. In Expense Agent, you see only your own report. Open your draft report to review and add expenses.
+
+If the request includes per diem, each newly created report contains one per diem expense line for the trip. Business Central uses the request's location and travel dates and times to calculate the daily entries and total allowance from the configured rules, not from the estimated costs. Review the allowance before submitting your report. Reports that already exist aren't changed, so check an existing report before adding a per diem expense manually.
 
 Receipt matching uses the linked request's expected trip dates rather than the report's calendar month. Receipts dated up to three days before or after the trip can also be considered. A receipt isn't guaranteed to match the trip report, so review the assignment and [move the expense](expense-agent-expense-reports.md#move-an-expense-to-a-different-report) if needed.
 

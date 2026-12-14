@@ -1,7 +1,7 @@
 ---
 title: Expense Agent Overview in Business Central
 description: Learn how the Expense Agent automates expense processing, including receipt intake, data extraction, categorization, and expense report creation.
-ms.date: 11/04/2026
+ms.date: 11/19/2026
 ms.update-cycle: 180-days
 ms.topic: overview
 author: altotovi
@@ -17,11 +17,7 @@ ai-usage: ai-assisted
 
 [!INCLUDE [online_only](../includes/online_only.md)]
 
-[!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
-
 The **Expense Agent** is an AI-powered agent that automates expense processing in Business Central. It handles receipt intake, data extraction, categorization, itemization, and expense line creation, then groups expenses into expense reports for review and approval.
-
-[!INCLUDE [preview-note](~/../shared-content/shared/preview-includes/production-ready-preview-dynamics365.md)]
 
 Employees submit expenses through a dedicated web app at [https://app.expenses.dynamics.com/](https://app.expenses.dynamics.com/) or by forwarding receipts to a shared mailbox. Neither method requires a Business Central license. The agent processes the submitted receipts, extracts the relevant data, and creates expense records in Business Central. Users review the results and submit expense reports for approval through the web app.
 
@@ -218,7 +214,7 @@ The agent flags issues when:
 - Required fields are missing
 - A justification is missing (when required by policy)
 
-You can review reports in the web app or in Business Central if you're a licensed user. If a report needs a two-stage review, assign an interim approver after submission on the **Expense Report** card in Business Central. The interim approver reviews the report first. After interim approval, the report goes to the final approver. Complete both approval stages in Business Central. Learn more in [Review and approve expense reports](expense-management-approve-reports.md#assign-an-interim-approver).
+You can review reports in the web app or in Business Central if you're a licensed user. If a report needs a two-stage review, assign an interim approver on the **Expense Report** card in Business Central before submission on a **Released** report or while the report is **Pending Approval**. The interim approver reviews the report first. After interim approval, the report goes to the final approver. Complete both approval stages in Business Central. Learn more in [Review and approve expense reports](expense-management-approve-reports.md#assign-an-interim-approver).
 
 Controllers and approvers can review and adjust:
 

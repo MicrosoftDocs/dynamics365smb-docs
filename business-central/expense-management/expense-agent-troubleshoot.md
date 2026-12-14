@@ -3,7 +3,7 @@ title: Troubleshoot Expense Agent Issues
 description: Find solutions for common issues in Expense Agent, including sign-in problems, receipt upload failures, and policy violations.
 author: jswymer
 ms.topic: concept-article
-ms.date: 11/04/2026
+ms.date: 12/03/2026
 ms.author: jswymer
 ms.service: dynamics-365-business-central
 ms.reviewer: solsen
@@ -17,11 +17,7 @@ ms.collection:
 
 [!INCLUDE [online_only](../includes/online_only.md)]
 
-[!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
-
 If you run into problems while using [!INCLUDE[prod_short](../includes/prod_short.md)] Expense Agent, the following sections can help you find a solution.
-
-[!INCLUDE [preview-note](~/../shared-content/shared/preview-includes/production-ready-preview-dynamics365.md)]
 
 ## You can't sign in or access Expense Agent
 
@@ -39,6 +35,24 @@ If your file meets the requirements but the upload still fails, check your inter
 ## AI doesn't detect receipt details correctly
 
 The AI suggests details such as the amount, date, and merchant based on what it detects in the receipt image. These suggestions might not always be accurate. Review the prepopulated fields and manually edit anything that needs correction before you confirm.
+
+## You can't create or finalize an expense without a receipt
+
+If **Create expense without receipt** isn't available, ask your administrator to verify that the connected environment supports the feature and **Allow No Receipt** is turned on. If the action is dimmed, check your internet connection and access to the selected company.
+
+If the expense won't finalize:
+
+1. Complete the description, merchant, date, positive amount, currency, and category. Use the separate mileage or per diem workflow for those categories.
+1. Wait for the **Receipt** panel to finish checking the requirements.
+1. If proof is required, attach an original receipt or select **Declare lost receipt**, enter a reason, certify it, and select **Save declaration**.
+1. If you changed the expense details after creating the declaration, check the panel again and create a current declaration if needed.
+1. Select **Save** to finalize the expense. Saving the declaration alone doesn't finalize it.
+
+The receipt exemption applies only below the category limit in local currency. At the limit or above it, proof is required. If the app says a draft might already have been saved, close the editor and refresh the expense list before creating another expense.
+
+If **Remove lost receipt declaration** is disabled on a report line linked to a source expense, the declaration belongs to that expense and can't be deleted through the report. Contact your expense administrator to correct it.
+
+Learn more in [Create an expense without a receipt](expense-agent-upload-receipts.md#create-an-expense-without-a-receipt).
 
 ## An expense shows a policy violation
 
@@ -71,6 +85,21 @@ If travel actions are disabled, check your internet connection and company acces
 1. Ask your administrator to check your expense user and approver setup if submission still fails.
 
 Saving and submitting are separate operations. If the request was saved but submission failed, reopen the saved draft and try submitting again. You don't need to create another request.
+
+If an error says that no per diem rule exists for the location, ask your administrator to set up a rule for an active per diem category. To submit the request, a matching rule must be effective on the trip start date. The per diem location list excludes locations whose only per diem categories are inactive.
+
+## A travel request can't be approved because of per diem setup
+
+Approving a request that includes per diem adds a per diem line to each newly created expense report. Approval fails if no qualifying rule exists or the selected rule has no **Daily Rate** condition. A request that was awaiting approval remains awaiting approval.
+
+Ask your administrator to check the following setup in Business Central:
+
+1. The expense category is active and has **Expense Detail Required** set to **Per Diem**.
+1. The rule matches the request's **Expense Location**.
+1. The rule's **Effective Date** is blank or on or before the date in **Actual Start Date and Time**.
+1. The selected rule includes a **Daily Rate** condition with the intended rate.
+
+After the setup is corrected, try approval again. Learn more in [Per diem from approved travel requests](expense-management-per-diem-mileage.md#per-diem-from-approved-travel-requests).
 
 ## An approved travel request has no expense report
 
@@ -119,7 +148,17 @@ If you can't save or submit an expense, or it shows a policy violation, review t
 4. Check that a posting group is assigned to the category.
 5. Verify that the employee is configured as an expense employee.
 
+If the error says that itemization is required, check whether an enabled policy applies specifically to the expense category. Policies can require itemization even when the category isn't set to **Itemize**. Add the required itemization before submitting again. Learn more in [Understand policy-driven itemization](expense-management-categories-rules.md#understand-policy-driven-itemization).
+
+## An expense report can't find an approver with enough authority
+
+Ask your administrator to check the report owner's approval setup and each approver's **Approval Limit (LCY)** or **Unlimited Approval** setting. When an approver's authority isn't enough, approval follows the configured chain. A missing or circular route to an approver with enough authority prevents submission.
+
+Learn more in [Configure approval authority](expense-management-users-teams.md#set-approval-limits).
+
 ## Per diem doesn't calculate
+
+If **Full Per-Diem Calculation** is **None**, approval of a travel request that includes per diem still creates a per diem line with a zero amount. Approval isn't blocked by this setting.
 
 If per diem amounts don't populate, verify these configurations:
 
@@ -138,6 +177,12 @@ If expense reports can't be posted, review posting setup:
 3. Confirm that the number series for posted expense reports is set.
 4. Verify the approval status if approval workflow is enabled.
 5. Check that source code **EXPENSE** exists in Source Code Setup.
+
+If the report contains a lost-receipt declaration, it must be **Approved**, even when the usual approval settings are off. Configure an approval flow and have the report approved before posting. A posting preview doesn't satisfy this requirement.
+
+If VAT reclaim is approved but posting reports missing VAT posting groups or setup, correct the mapping on the report's **VAT Specification**. Learn more in [Resolve missing VAT posting setup](expense-management-post-reports.md#resolve-missing-vat-posting-setup).
+
+If the report links to a travel request, the request must still be **Approved**. A closed shared request also blocks posting of reports that were linked before it was closed. Learn more in [Close a travel request and review posted spending](expense-management-travel-requisitions.md#close-a-travel-request-and-review-posted-spending).
 
 ## Policy evaluation troubleshooting
 

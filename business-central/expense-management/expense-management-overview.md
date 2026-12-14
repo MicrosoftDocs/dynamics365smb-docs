@@ -3,7 +3,7 @@ title: Expense Management Overview in Business Central
 description: Learn about expense management in Business Central, including how to capture expenses, create reports, get approvals, and post to the general ledger.
 author: brentholtorf
 ms.topic: overview
-ms.date: 11/04/2026
+ms.date: 11/23/2026
 ms.author: bholtorf
 ms.service: dynamics-365-business-central
 ms.reviewer: solsen
@@ -13,11 +13,7 @@ ai-usage: ai-assisted
 
 # Manage employee expenses
 
-[!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
-
 [!INCLUDE[prod_short](../includes/prod_short.md)] includes expense management features that help organizations track, review, approve, and reimburse business expenses. Whether employees travel, entertain clients, or pay for supplies, expense management gives everyone a clear, auditable process from receipt to ledger entry.
-
-[!INCLUDE [preview-note](~/../shared-content/shared/preview-includes/production-ready-preview-dynamics365.md)]
 
 ## With and without Expense Agent
 
@@ -64,18 +60,9 @@ Travel requests help you review planned travel before employees incur expenses. 
 
 ### Expense report statuses
 
-Expense reports move through these statuses.
+An expense report's status identifies its stage in preparation and approval. The flow depends on whether you use Expense Agent, traditional approval, or no approval. The Expense Agent web and mobile apps use different labels for some Business Central statuses.
 
-| Status | Description |
-| --- | --- |
-| Open | The report is being prepared. You can add or remove expenses. |
-| Pending Approval | The report was submitted and is waiting for a manager's decision. |
-| Interim Approved | An interim approver approved the report. The report is waiting for final approval. |
-| Released | The report was released for processing. |
-| Approved | A manager approved the report. It's ready to post. |
-| Rejected | A manager rejected the report. The submitter can make changes and resubmit. |
-| Processed for Payment | The report was posted and payment processing started. |
-| Completed | Reimbursement is complete. |
+Learn more in [Understand expense report approval flows and statuses](expense-management-approval-flows.md).
 
 ### Expense categories, rules, and policies
 

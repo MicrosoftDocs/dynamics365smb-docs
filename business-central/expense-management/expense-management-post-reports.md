@@ -3,7 +3,7 @@ title: Post Expense Reports in Business Central
 description: Learn how to verify VAT reclaim decisions, preview and post approved expense reports, and review the entries and documents created by posting.
 author: brentholtorf
 ms.topic: how-to
-ms.date: 09/26/2026
+ms.date: 12/03/2026
 ms.author: bholtorf
 ms.service: dynamics-365-business-central
 ms.reviewer: solsen
@@ -13,11 +13,12 @@ ai-usage: ai-assisted
 
 # Post expense reports
 
-[!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
-
 After an expense report is approved, you post it to the general ledger. Posting creates ledger entries for each expense line and processes reimbursement. This article explains how to post expense reports and review the results in [!INCLUDE[prod_short](../includes/prod_short.md)].
 
-[!INCLUDE [preview-note](~/../shared-content/shared/preview-includes/production-ready-preview-dynamics365.md)]
+Approval requirements depend on your configuration. Learn more in [Understand expense report approval flows and statuses](expense-management-approval-flows.md).
+
+> [!IMPORTANT]
+> A report containing a lost-receipt declaration must have **Approved** status before posting, even if Expense Agent and traditional approval are both disabled. A successful posting preview doesn't bypass this requirement. Review the declaration as replacement proof, not as an original receipt. Learn more in [Review replacement proof for a lost receipt](expense-management-approve-reports.md#review-replacement-proof-for-a-lost-receipt).
 
 ## Verify VAT reclaim decisions
 
@@ -28,6 +29,17 @@ If VAT reclaim is enabled, confirm that an accountant reviewed every VAT specifi
 1. Confirm that no VAT specification line has the **Pending** reclaim status.
 
 If a line is pending, [!INCLUDE [prod_short](../includes/prod_short.md)] blocks posting and provides an action that opens the VAT specification. An accountant can then approve or reject the reclaim. Learn more in [Review VAT reclaim](expense-management-approve-reports.md#review-vat-reclaim).
+
+### Resolve missing VAT posting setup
+
+Agent receipts can reach expense reports before their VAT posting groups are resolved. Approving reclaim doesn't confirm that the accounting setup is complete.
+
+1. Open **VAT Specification** for the affected expense report line.
+1. For each approved reclaim, fill in **VAT Bus. Posting Group** and **VAT Prod. Posting Group**.
+1. On **VAT Posting Setup**, verify that the combination exists and has **VAT Calculation Type** set to **Normal VAT**.
+1. Preview posting again.
+
+Correct the mapping on the report; you don't need to recreate the receipt. A rejected reclaim can post as gross expense without a VAT entry even when its VAT posting groups are unresolved.
 
 ## Preview posting
 
@@ -50,6 +62,8 @@ After you post a report, it moves to the **Posted Expense Reports** list and is 
 > To post and immediately open a new blank expense report, choose **Post and New** instead, or press <kbd>Alt</kbd>+<kbd>F9</kbd>.
 
 If expense report lines are linked to travel requests, posting records the actual spending against each request. If a line is marked to close the related request, posting closes the approved request and stores the closing document number.
+
+For a shared travel request, keep the request **Approved** until all travelers' reports are posted. Posting a report linked to a closed request is blocked. Learn more in [Close a travel request and review posted spending](expense-management-travel-requisitions.md#close-a-travel-request-and-review-posted-spending).
 
 ## View posted expense reports
 
@@ -88,12 +102,19 @@ When you post an expense report, [!INCLUDE [prod_short](../includes/prod_short.m
 | **Detailed employee ledger entries** | Records the reimbursable amounts underlying breakdown. |
 | **G/L entries** | Posts expense amounts to the appropriate general ledger accounts based on the posting groups. |
 | **VAT entries** | Records the VAT base and amount for approved reclaims according to the reclaim percentage and VAT posting setup. A rejected reclaim doesn't create a VAT entry. |
+| **Withholding tax entries** | Created for qualifying reimbursable expenses when the Expense Withholding Tax extension is installed, withholding tax is enabled, and applicable tax setup exists. |
 | **Project ledger entries** | Created only for expense lines that have a **Project No.** and **Project Task No.** assigned. |
 | **Posted to G/L links** | Created only for expense lines that are linked to travel requests. These entries help track actual posted spending against the total expected amount. |
 | **Sales invoices** | Created automatically for expense lines marked as **Billable** to a customer. |
 | **Posted policy evaluations** | Records current policy evaluation results that correspond to the evaluated expense version and current policy. Earlier or superseded results aren't copied to the posted report. |
 
 The posted expense report retains the VAT specification, including the VAT rate, VAT base, VAT amount, reclaim percentage, reclaim amount, decision, and the user and time associated with the decision.
+
+## Account for employee withholding tax
+
+With the **Expense Withholding Tax** extension installed, posting calculates withholding for qualifying reimbursable report lines. Withholding tax must be enabled, and the employee and expense category must have applicable withholding tax setup. The calculation doesn't apply to exempt employees or lines with a zero reimbursable amount.
+
+Posting reduces the amount payable to the employee by the calculated withholding tax and creates the related withholding tax and G/L entries. Learn more in [Set up and post employee withholding tax](../finance-withholding-tax-employees.md) and [View withholding tax entries](../finance-withholding-tax-entries.md).
 
 ## Next steps
 
@@ -103,6 +124,8 @@ The posted expense report retains the VAT specification, including the VAT rate,
 
 [Create and submit expense reports](expense-management-submit-report.md)  
 [Approve expense reports](expense-management-approve-reports.md)  
+[Manage corporate cards and statements](expense-management-corporate-cards.md)
+
 [Manage travel requests](expense-management-travel-requisitions.md)
 [Record and reimburse employees' expenses](../finance-how-record-reimburse-employee-expenses.md)  
 

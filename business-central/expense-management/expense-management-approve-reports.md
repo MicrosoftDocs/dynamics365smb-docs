@@ -3,7 +3,7 @@ title: Review and Approve Expense Reports
 description: Learn how managers and accountants review expense reports, decide VAT reclaim, approve or reject reports, and prepare them for posting.
 author: brentholtorf
 ms.topic: how-to
-ms.date: 11/04/2026
+ms.date: 12/03/2026
 ms.author: bholtorf
 ms.service: dynamics-365-business-central
 ms.reviewer: solsen
@@ -13,11 +13,9 @@ ai-usage: ai-assisted
 
 # Review and approve expense reports
 
-[!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
-
 When Expense Agent or the approval workflow is enabled, submitted expense reports require approval before posting. This article explains how managers review, approve, reject, or assign an interim approver to expense reports in [!INCLUDE[prod_short](../includes/prod_short.md)]. When VAT reclaim is enabled, accountants also review the VAT calculation and make the final reclaim decision.
 
-[!INCLUDE [preview-note](~/../shared-content/shared/preview-includes/production-ready-preview-dynamics365.md)]
+For the actions and statuses in each approval configuration, learn more in [Understand expense report approval flows and statuses](expense-management-approval-flows.md).
 
 ## View reports awaiting approval
 
@@ -33,6 +31,8 @@ Use the **Expense Reports** list and **Expense Report** card for agent-enabled a
 
 The **Approve** and **Reject** actions appear only when you're signed in as the report's current approver. For a report with an interim approver, the interim approver acts first. The final approver can act after the status changes to **Interim Approved**.
 
+Approval limits and active alternate coverage can affect who receives a report. Learn more in [Configure approval authority](expense-management-users-teams.md#set-approval-limits) and [Set up alternate approvers](expense-management-users-teams.md#set-up-alternate-approvers).
+
 ### With the approval workflow and no Expense Agent
 
 Use the manager pages for the approval workflow without Expense Agent.
@@ -47,21 +47,31 @@ The list shows expense reports that are pending your review. If the approval wor
 1. Review the expense lines in the report subpage. Each line shows the expense category, date, amount, and description.
 1. Review the **Rule Violations** FactBox on the right side for any policy violations.
 1. Review the expense report totals and reimbursable amounts in the FactBoxes.
-1. Use the **Expense** FactBox to access attached receipts.
+1. Use the **Expense** FactBox to access attached receipts and any **No Receipt Declaration** PDFs.
+
+### Review replacement proof for a lost receipt
+
+For a line with **No Receipt Type** set to **Lost Receipt**, review **Compliance Status** and open the attached declaration to read why the original receipt is unavailable. A declaration records the employee's explanation and certification. It isn't an original receipt, and Business Central marks the expense **Non-Compliant**.
+
+Decide whether the explanation and expense details meet your organization's exception policy before approving the report. Reports containing lost-receipt declarations must be **Approved** before posting, even when Expense Agent and traditional approval are both disabled.
+
+An expense with **No Receipt Type** set to **Receipt not needed** qualifies for the category's amount-based exemption and doesn't require a declaration. Learn more in [Configure receipt requirements and limits](expense-management-categories-rules.md#configure-receipt-requirements-and-limits).
 
 ## Assign an interim approver
 
-If Expense Agent is enabled, you can assign one optional interim approver to a submitted expense report with the **Pending Approval** status. Assign the approver in [!INCLUDE[prod_short](../includes/prod_short.md)] on the **Expense Report** card, not the **Manager Expense Report** card. The interim approver reviews the report before the final approver.
+If Expense Agent is enabled, you can assign one optional interim approver to a **Released** expense report before submission or to a submitted report with the **Pending Approval** status. Assign the approver in [!INCLUDE[prod_short](../includes/prod_short.md)] on the **Expense Report** card, not the **Manager Expense Report** card. The interim approver reviews the report before the final approver.
 
 The interim approver must differ from the report's expense user and the final approver. The interim approver must have **Can Approve** turned on and a linked [!INCLUDE[prod_short](../includes/prod_short.md)] user account for approvals. Their expense user email must match the **Authentication Email** on their **User Card**. Learn more in [Set up expense approvers](expense-management-users-teams.md#set-up-expense-approvers).
 
 1. [!INCLUDE[open-search](../includes/open-search.md)], enter **Expense Reports**, and then choose the related link.
-1. Open the submitted report with the **Pending Approval** status.
+1. Open the report with the **Released** or **Pending Approval** status.
 1. Select **Assign Interim Approver**.
 1. Select the interim approver.
 1. Confirm the assignment.
 
 The read-only **Interim Approver No.** and **Final Approver No.** fields show the assigned approvers. Select **Show more** on the **General** FastTab if the fields aren't visible.
+
+Assigning an interim approver before submission leaves the report **Released** and doesn't change its active approver. When the report is submitted, it goes to the interim approver first. You can't assign an interim approver while the report is **Open**, **Interim Approved**, or **Approved**.
 
 > [!IMPORTANT]
 > The web and mobile apps don't currently support the complete interim approval flow. Assign interim approvers and complete both approval stages in [!INCLUDE[prod_short](../includes/prod_short.md)].

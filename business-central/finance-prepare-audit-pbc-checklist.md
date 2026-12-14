@@ -5,7 +5,7 @@ author: brentholtorf
 ms.author: bholtorf
 ms.reviewer: bholtorf
 ms.topic: reference
-ms.date: 11/09/2026
+ms.date: 12/14/2026
 ms.search.keywords: audit, PBC, prepared by client, year-end, reconciliation, audit evidence
 ms.service: dynamics-365-business-central
 ms.custom: bap-template
@@ -169,6 +169,10 @@ Reports support the amounts in your evidence package, but they don't replace ext
 | Accounting and purchasing policies. | Provide approved policy documents. Use setup information to explain how the policies are implemented. |
 | Significant estimates, including bad debts, inventory reserves, and accruals. | Provide management's methodology, assumptions, calculations, and approval, supported by the relevant reports and entries. |
 | Related parties and related-party transactions. | Prepare management's list of related parties. Use identified customers, vendors, accounts, or dimensions to gather transaction details. Don't assume that a standard customer or vendor list identifies all related parties. |
+
+## Export data for auditing
+
+Use the preinstalled **Audit Files Export** extension to export bookkeeping data, such as general ledger (G/L) and value-added tax (VAT) entries, for auditors or local authorities. Install an app for the required format, such as Standard Audit File for Tax (SAF-T), or have your partner develop a custom format. Set up data quality checks and map your G/L accounts to a standard chart of accounts if the format requires it. For large exports, use parallel processing outside working hours to reduce the performance impact. Learn more about setup, account mapping, and file generation in [Export data for auditing](finance-how-to-export-audit-files.md).
 
 ## Contributors
 

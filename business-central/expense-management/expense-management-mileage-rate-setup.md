@@ -13,11 +13,7 @@ ai-usage: ai-assisted
 
 # Set up mileage rates for expense management
 
-[!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
-
 Use the **Mileage Rate Setup** page to define effective-dated mileage reimbursement rates by vehicle type and currency. Business Central uses these rates to calculate mileage expenses and expense report lines.
-
-[!INCLUDE [preview-note](~/../shared-content/shared/preview-includes/production-ready-preview-dynamics365.md)]
 
 ## Before you start
 

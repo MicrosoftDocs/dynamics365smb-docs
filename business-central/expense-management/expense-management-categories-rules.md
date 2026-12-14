@@ -3,7 +3,7 @@ title: Set Up Expense Categories, Rules, and Policies
 description: Learn how to create expense categories, subcategories, groups, rules, and AI-evaluated policies that control employee expenses in Business Central.
 author: jswymer
 ms.topic: how-to
-ms.date: 11/04/2026
+ms.date: 12/03/2026
 ms.author: jswymer
 ms.service: dynamics-365-business-central
 ms.reviewer: solsen
@@ -13,11 +13,7 @@ ai-usage: ai-assisted
 
 # Create expense categories, rules, and policies
 
-[!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
-
 Expense categories, subcategories, and groups classify expenses for reporting and processing. Expense rules validate expenses against predefined conditions, while expense policies use AI to evaluate natural-language guidelines. This article explains how to set up these features in [!INCLUDE[prod_short](../includes/prod_short.md)].
-
-[!INCLUDE [preview-note](~/../shared-content/shared/preview-includes/production-ready-preview-dynamics365.md)]
 
 ## Create expense categories
 
@@ -41,7 +37,8 @@ To create the **Expense Category**, follow these steps:
     | **Withholding Tax Prod. Post. Group** | Specifies the product posting group that is copied to a general journal line when the expense category is selected. This field is required for both withholding selection modes. |
     | **Withholding Group Code** | Specifies the withholding tax group to use when **Withholding Selection Mode** is **Tax Group**. |
     | **Default Payment Method** | The default expense payment method for expenses in this category. For example, **Cash** (employee paid personally), **Credit Card** (company-issued card), or **Company Paid** (paid directly by the company). Users can still change this setting per expense. Learn more in [Set up expense payment methods](expense-management-setup.md#set-up-expense-payment-methods). |
-    | **Attachment Enforcement** | Specifies whether an attachment (receipt) is required when submitting expenses in this category. |
+    | **Attachment Enforcement** | Specifies whether an attachment (receipt) is required when submitting expenses in this category. Select **Not needed under limit** to require proof only when the expense reaches or exceeds **Amount Limit for No Receipt**. Learn more in [Choose how to enforce receipt attachments](#choose-how-to-enforce-receipt-attachments). |
+    | **Amount Limit for No Receipt** | Specifies the receipt exemption threshold in local currency. Available when **Attachment Enforcement** is **Not needed under limit**. **Allow No Receipt** must be turned on to set a nonzero limit. |
     | **Refundable** | Specifies whether expenses in this category are eligible for reimbursement according to company policy. Learn more in [Control whether expenses are refundable](#control-whether-expenses-are-refundable). |
     | **Expense Detail Required** | Specifies what level of detail is required. Options: **None**, **Itemize** requires itemization using subcategories, **Participants** requires adding guests, **Per Diem** requires location and travel dates, or **Mileage** requires distance. |
     | **Expense Group** | Groups similar categories for reporting and analysis. |
@@ -72,6 +69,41 @@ The category's withholding tax product posting group must have a matching setup 
 ### Control whether expenses are refundable
 
 A refundable expense is one that your organization can accept and reimburse according to its internal policy. Turn off **Refundable** for categories that represent nonbusiness or other nonallowable expenses. This setting helps identify nonrefundable expenses early in the process.
+
+### Choose how to enforce receipt attachments
+
+On the **Expense Category Card**, use **Attachment Enforcement** to control how Business Central checks for missing receipt proof on expenses and expense report lines.
+
+| Value | Behavior in Business Central |
+| --- | --- |
+| Blank | Doesn't check for missing receipt proof for this category. |
+| **Warning** | Shows a notification when receipt proof is missing. The notification doesn't block submission. |
+| **Error** | Adds a rule violation when receipt proof is missing and no amount-based exemption applies. |
+| **Not needed under limit** | Allows expenses below **Amount Limit for No Receipt** without receipt proof when **Allow No Receipt** is on. At or above the limit, missing proof adds a rule violation. |
+
+Turn on **Apply Rules** in **Expense Management Setup** to make unresolved rule violations block expense report release and submission. You can enter an unfinished expense on the **Expense** card before you attach the required proof.
+
+An original receipt or a current generated lost-receipt declaration can satisfy the proof requirement. Creating a declaration requires **Allow No Receipt**, a reason, and confirmation from the user. A declaration remains replacement proof, not an original receipt, and the report requires approval before posting.
+
+> [!NOTE]
+> The Expense Agent web app's **Create expense without receipt** workflow checks the amount-based receipt exemption separately. Choosing blank or **Warning** for **Attachment Enforcement** doesn't by itself let users finalize an expense without proof in that workflow. The expense must qualify for the exemption or have an original receipt or a current declaration.
+
+Learn more in [Replace a missing receipt with a declaration](expense-management-create-expenses.md#replace-a-missing-receipt-with-a-declaration).
+
+### Configure receipt requirements and limits
+
+Use category limits to allow small expenses without an original receipt or a lost-receipt declaration.
+
+1. Turn on **Allow No Receipt** in expense management setup. Learn more in [Allow expenses without an original receipt](expense-management-setup.md#allow-expenses-without-an-original-receipt).
+1. Open the **Expense Category Card** for the category.
+1. Set **Attachment Enforcement** to **Not needed under limit**.
+1. In **Amount Limit for No Receipt**, enter the threshold in your company's local currency.
+
+The exemption applies only when **Amount (LCY)** is strictly below the limit. For example, with a limit of 100, an expense of 99 in local currency doesn't need a receipt. An expense of 100 or more requires an original receipt or a current lost-receipt declaration. A zero limit doesn't exempt positive expenses.
+
+Business Central recalculates the exemption when the category, amount, currency, or expense date changes. For foreign currency expenses, the local-currency amount determines whether proof is required, not the original receipt amount.
+
+The limit isn't a maximum amount for lost-receipt declarations. A declaration replaces required proof when the original is unavailable. It is marked **Non-Compliant** and requires report approval before posting. Learn more in [Create an expense without a receipt](expense-agent-upload-receipts.md#create-an-expense-without-a-receipt).
 
 ## Create expense subcategories
 
@@ -109,7 +141,7 @@ To use different VAT treatment for a subcategory:
 
 The defaults provide the initial calculation. They don't approve the reclaim. An accountant reviews each VAT specification line on the expense report and makes the final reclaim decision.
 
-To enable the feature and set the default VAT business posting group, see [Set up VAT reclaim](expense-management-setup.md#set-up-vat-reclaim).
+To enable the feature and set the default VAT business posting group, learn more in [Set up VAT reclaim](expense-management-setup.md#set-up-vat-reclaim).
 
 ## Set up expense locations
 
@@ -152,7 +184,7 @@ Expense rules define conditions that expenses must meet based on category and lo
     | **Currency Code** | The required currency. Leave blank to allow any currency. |
     | **Unit of Measure Code** | The required unit of measure for mileage expenses. Leave blank to allow any unit. |
 
-1. On the **Merchant Requirements** FastTab, turn on the **Required Specific Merchant** toggle if only a specific vendor is allowed, and then enter the merchant name. Use this setting when your company has contracts with vendors and doesn't allow alternatives.
+1. On the **Merchant Requirements** FastTab, turn on the **Required Specific Merchant** toggle if only a specific vendor is allowed, and then enter the merchant name. Use this setting when your company has contracts with vendors and doesn't allow alternatives. This setting isn't available for categories whose **Expense Detail Required** is **Per Diem** or **Mileage**.
 1. On the **Rule Conditions** FastTab, add one or more conditions. For each condition, choose a **Condition Type** and enter a **Value**:
 
     | Condition type | Description |
@@ -203,6 +235,14 @@ When you change a policy, earlier evaluation results can become outdated. Affect
 > Keep policy text clear and specific. The AI evaluates expenses using natural language, so policies written in plain business language work better than highly technical or ambiguous language.
 
 To learn how Expense Agent evaluates policies and reports compliance statuses, go to [How expense policy and rules compliance work](expense-agent-policy-compliance.md).
+
+### Understand policy-driven itemization
+
+An enabled policy with nonempty **Policy Text** assigned to a specific category requires itemization for expenses in that category when **Expense Detail Required** is **None** or **Participants**. You don't need to change the category to **Itemize**. This extra requirement doesn't apply to mileage or per diem categories, or to policies whose **Expense Category Code** is blank.
+
+Itemization required by a policy doesn't require expense subcategory assignments. Categories explicitly configured with **Expense Detail Required** set to **Itemize** still require subcategories.
+
+When **Apply Rules** is turned on, missing required itemization can block report release or submission. This validation is separate from AI-assisted policy flags, which remain advisory and don't block submission.
 
 ## Next steps
 

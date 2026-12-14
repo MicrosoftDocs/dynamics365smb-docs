@@ -3,7 +3,7 @@ title: Use the Expense Agent Mobile App (preview)
 description: Capture receipts on the go with the Business Central Expenses mobile app for iOS and Android, featuring document scanning and offline support.
 author: jswymer
 ms.topic: how-to
-ms.date: 11/04/2026
+ms.date: 12/03/2026
 ms.author: jswymer
 ms.service: dynamics-365-business-central
 ms.reviewer: solsen
@@ -16,8 +16,6 @@ ms.collection:
 # Use the Expense Agent mobile app for iOS and Android (preview)
 
 [!INCLUDE [online_only](../includes/online_only.md)]
-
-[!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
 
 The Expense Agent mobile app helps you stay productive by letting you create, review, and submit expenses directly from your iPhone or Android mobile device. The mobile app offers the same core features as the Expense Agent web app, but it's optimized for mobile use:
 
@@ -32,8 +30,6 @@ The Expense Agent mobile app helps you stay productive by letting you create, re
 
 > [!TIP]
 > The mobile app uses the same account and expense data as the web app. Changes you make on your phone appear on the web, and vice versa.
-
-[!INCLUDE [preview-note](~/../shared-content/shared/preview-includes/production-ready-preview-dynamics365.md)]
 
 ## Get the app and sign in
 
@@ -133,6 +129,23 @@ You can quickly add mileage to an expense.
 
 Expense Agent estimates the amount shown before you save by using the expense date and **Vehicle Type**. The preview doesn't consider currency-specific mileage rate records. When you save, Business Central performs the currency-aware calculation and stores the authoritative reimbursement amount. The saved amount can differ from the preview. Administrators configure mileage rates on the **Mileage Rate Setup** page and manage vehicle types on the **Vehicle Types** page. Learn more in [Set up mileage rates for expense management](expense-management-mileage-rate-setup.md).
 
+### Create an expense without a receipt
+
+If your administrator turned on **Allow No Receipt**, you can enter an expense without uploading an original receipt. This workflow requires an internet connection and access to the selected company.
+
+The receipt might be lost, missing, or never provided by the merchant. You can use **Declare lost receipt** for any of these situations when your organization allows it.
+
+1. On **Expenses**, select **+**, and then select **Create expense without receipt**.
+1. Enter the description, merchant, date, positive amount, currency, and category. Complete any other required details.
+1. Review the **Receipt** panel. If it shows **No receipt needed**, you can continue without proof or select **Add receipt (optional)**.
+1. If it shows **No receipt attached**, select **Add original receipt** or **Declare lost receipt**.
+1. For a declaration, enter why the original receipt is unavailable, select the certification checkbox, and select **Save declaration**.
+1. If you created a declaration, review the generated PDF under **Declaration attached**. Select **Save** to finalize the expense.
+
+Saving the declaration doesn't submit an expense report. A report containing a lost-receipt declaration still requires approval before posting. Mileage and per diem use separate workflows.
+
+Learn more in [Create an expense without a receipt](expense-agent-upload-receipts.md#create-an-expense-without-a-receipt), including how receipt exemptions and compliance indicators differ from lost-receipt declarations.
+
 ## Create and manage travel requests
 
 When the connected Business Central environment supports travel requests, you can plan a trip from your phone.
@@ -148,7 +161,7 @@ Approval creates linked expense reports in Business Central. You see your own re
 
 Creating, editing, submitting, approving, and deleting travel requests require an internet connection. Previously loaded details can remain available for viewing offline.
 
-For the complete workflow, including returned requests and deleted reports, see [Plan and submit travel requests in Expense Agent](expense-agent-travel-requests.md).
+For the complete workflow, including returned requests and deleted reports, learn more in [Plan and submit travel requests in Expense Agent](expense-agent-travel-requests.md).
 
 ## Review and edit an expense
 
@@ -220,6 +233,8 @@ To submit an expense report, follow these steps:
 1. Select **Submitted** at the bottom of the screen.
 1. Browse the list of submitted expense reports.
 1. Open a report to review its details.
+
+The **Submitted** page can include reports awaiting approval and reports already approved. Learn more in [Compare Business Central and app statuses](expense-management-approval-flows.md#compare-business-central-and-app-statuses).
 
 ## Approve expense reports as an approver
 

@@ -1409,6 +1409,7 @@ ms.service: dynamics-365-business-central
 #### [Manage travel requests](expense-management/expense-management-travel-requisitions.md)
 #### [Approve expense reports](expense-management/expense-management-approve-reports.md)
 #### [Post expense reports](expense-management/expense-management-post-reports.md)
+#### [Manage corporate cards and statements](expense-management/expense-management-corporate-cards.md)
 #### [Reimburse employee expenses](finance-how-record-reimburse-employee-expenses.md)
 
 ### Work with Expense Agent
@@ -1420,10 +1421,11 @@ ms.service: dynamics-365-business-central
 #### [Plan and submit travel requests](expense-management/expense-agent-travel-requests.md)
 #### [Approve expense reports and travel requests](expense-management/expense-agent-approve-reports.md)
 
-### Understand Expense Agent
+### Understand expense management
+#### [Expense report approval flows and statuses](expense-management/expense-management-approval-flows.md)
+#### [How expense rules and policy compliance work](expense-management/expense-agent-policy-compliance.md)
 #### [Expense Agent capabilities and processing](expense-management/expense-agent.md)
 #### [How Expense Agent processes emails](expense-management/expense-management-agent.md)
-#### [How expense rules and policy compliance work](expense-management/expense-agent-policy-compliance.md)
 #### [Responsible AI FAQ for Expense Agent](expense-management/faqs-expense-agent.md)
 
 ### [Troubleshoot Expense Agent](expense-management/expense-agent-troubleshoot.md)

@@ -3,7 +3,7 @@ title: Expense Agent Overview for Business Central
 description: Use Expense Agent to capture receipts, track expenses, plan travel requests, and submit expense reports for approval with Business Central.
 author: jswymer
 ms.topic: overview
-ms.date: 11/04/2026
+ms.date: 12/03/2026
 ms.author: jswymer
 ms.service: dynamics-365-business-central
 ms.reviewer: solsen
@@ -17,11 +17,7 @@ ms.collection:
 
 [!INCLUDE [online_only](../includes/online_only.md)]
 
-[!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
-
 Expense Agent is an AI-powered expense management app that makes it easy for employees to capture receipts, track spending, and submit expense reports in [!INCLUDE[prod_short](../includes/prod_short.md)]. Whether you're at your desk or on the go, Expense Agent helps you stay on top of business expenses with minimal effort.
-
-[!INCLUDE [preview-note](~/../shared-content/shared/preview-includes/production-ready-preview-dynamics365.md)]
 
 ## What Expense Agent does
 
@@ -29,6 +25,7 @@ Expense Agent handles the heavy lifting of expense management so you can focus o
 
 - **Receipt scanning** — Upload a photo or file of your receipt, and AI detects the merchant, amount, date, and category for you. You review the details and make changes if needed.
 - **Mileage expenses** — Create mileage expenses directly from the dashboard. Enter your starting point and ending point, and the app calculates the distance and reimbursement amount based on your company's mileage rate.
+- **Expenses without receipts**: If your organization allows it, enter an expense without an original receipt in the web or mobile app. The category and amount determine whether proof is needed. When required proof is missing, explain why and certify a declaration that Business Central generates and attaches as a PDF. Learn more in [Create an expense without a receipt](expense-agent-upload-receipts.md#create-an-expense-without-a-receipt).
 - **Expense tracking** — Keep all your business expenses in one place with full details, attachments, and policy status.
 - **Expense reports** — Group related expenses into reports and submit them for approval in a few steps.
 - **Travel requests**: Plan a trip, add travelers and estimated costs, and request approval before spending. When the connected Business Central environment supports travel requests, you can use them in both the web and mobile apps.

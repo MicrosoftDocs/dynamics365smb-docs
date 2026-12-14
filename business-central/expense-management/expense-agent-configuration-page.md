@@ -3,7 +3,7 @@ title: Set Up Expense Agent in Business Central
 description: Learn how to set up Expense Agent to automate expense tracking, processing, policy evaluation, and approval workflows in Business Central.
 author: jswymer
 ms.topic: how-to
-ms.date: 11/04/2026
+ms.date: 12/03/2026
 ms.author: jswymer
 ms.reviewer: jswymer
 ai-usage: ai-assisted
@@ -103,6 +103,7 @@ The assisted setup configures the following areas:
   > Select links for suggested default account and management settings to review the recommended configuration. The suggested settings explain which setup tasks can be completed automatically and which tasks might require manual adjustment after configuration.
 
 - **Rules and controls**: Configure required receipt numbers, required merchant names, and anti-corruption attestation visibility.
+- **Receipts**: Turn on **Allow No Receipt** if users can replace missing original receipts with generated declarations or use category-based receipt exemptions. The setting is off by default. Configure amount limits on expense categories. Learn more in [Allow expenses without an original receipt](expense-management-setup.md#allow-expenses-without-an-original-receipt).
 - **Policy compliance**: Configure AI-assisted policy evaluation after submission and pre-submission evaluation options.
 - **Communication**: Turn on outgoing email and select an **Account** under **Send mail**. This account is required for welcome emails, approval updates, reimbursement notifications, and open-report reminders. The receipt mailbox isn't used as a fallback sender. Configure reminder frequency and approval notifications as needed. Learn more in [Configure notification settings](expense-management-setup.md#configure-notification-settings).
 - **Project tracking**: Configure whether project fields are visible and which projects submitters can see.

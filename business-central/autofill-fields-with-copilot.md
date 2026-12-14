@@ -96,16 +96,15 @@ Unlike pasting into a single field, **Auto paste** uses Copilot to match the cop
 
 1. Copy the text that you want to use.
 1. Open a supported card or document page to create or edit a record.
-1. In the page header, select the clipboard button. Its label or tooltip is :::image type="icon" source="media/autofill-clipboard-ready-icon.png"::: **Auto paste ready** when clipboard access is allowed, or :::image type="icon" source="media/autofill-clipboard-access-required-icon.png"::: **Clipboard access required** when access hasn't been allowed.
-1. If prompted, allow clipboard access in your browser. After access is granted, select **Auto paste ready** again to open the **Clipboard** pane.
+1. In the page header, select :::image type="icon" source="media/autofill-clipboard-ready-icon.png"::: **Auto paste ready** to open the **Clipboard** pane.
 
-   :::image type="content" source="media/auto-paste-clip.svg" alt-text="Screenshot of the Clipboard pane with copied text and the Auto paste button.":::
+   If the :::image type="icon" source="media/autofill-clipboard-access-required-icon.png"::: **Clipboard access required** icon is shown instead, select it and allow clipboard access in your browser. Then select **Auto paste ready** to open the **Clipboard** pane.
+
+   :::image type="content" source="media/auto-paste-clip.svg" alt-text="Screenshot of the Clipboard pane with copied text, the Show content toggle, and the Auto paste button.":::
 
 1. Review the copied text in the **Clipboard** pane, then select **Auto paste**.
-
-Copilot displays the suggested values in the fields. Learn more in [Review and manage suggestions](#review-and-manage-suggestions).
-
-**Auto paste** can suggest values for eligible fields in collapsed FastTabs and fields normally revealed by **Show more**. Expand the FastTabs or select **Show more** to review those suggestions.
+1. Review the suggested field values. Expand collapsed FastTabs or select **Show more** to see additional suggestions.
+1. Accept, discard, or change the suggestions as needed. Learn more in [Review and manage suggestions](#review-and-manage-suggestions).
 
 > [!TIP]
 > If the page header is too narrow to show the clipboard button, open the page header's context menu and select **Auto paste**.
@@ -120,20 +119,25 @@ If you previously blocked clipboard access, change the clipboard permission for 
 
 ## Review and manage suggestions
 
-Whether you use the Copilot icon in a field or **Auto paste**, review the suggestion for each field and take appropriate action. Suggestions aren't saved until you accept them.
+Whether you use the Copilot icon in a field or **Auto paste**, review the suggested values before accepting them. Copilot doesn't save suggested values automatically. You decide which suggestions to keep or discard.
 
-When you hover over or select a field that includes a suggestion, the :::image type="icon" source="media/autofill-accept.png"::: **Accept the suggestion** and :::image type="icon" source="media/autofill-discard.png"::: **Discard the suggestion** buttons appear.
+When you hover over or select a field with a suggestion, the **Accept the suggestion** and **Discard the suggestion** buttons appear.
 
-- To learn more about a suggestion, select the :::image type="icon" source="media/autofill-info.png"::: **Show details** icon next to the field, or press <kbd>Alt</kbd>+<kbd>Up arrow</kbd>. The details include the source of the suggestion, like the most frequently or recently used value, or **Clipboard**. Use the thumbs-up and thumbs-down icons to give feedback.
+Use the following actions to review and manage suggestions:
 
-  Suggestions that originate from searching the web include a reference link to the source website where the suggested field information was found. This link opens the source website in a new browser tab.
-- To keep a suggestion, select :::image type="icon" source="media/autofill-accept.png"::: **Accept the suggestion** or press <kbd>Enter</kbd>.
-- To reject a suggestion and keep the original value, select :::image type="icon" source="media/autofill-discard.png"::: **Discard the suggestion** or press <kbd>Delete</kbd>.
-- To change a suggestion, select **Change** in the details or press <kbd>F2</kbd>.
+| Task | Action | Keyboard shortcut |
+|---|---|---|
+| View details about a suggestion | Select the :::image type="icon" source="media/autofill-info.png"::: **Show details** icon next to the field. | <kbd>Alt</kbd>+<kbd>Up arrow</kbd> |
+| Accept a suggestion | Select :::image type="icon" source="media/autofill-accept.png"::: **Accept the suggestion**. | <kbd>Enter</kbd> |
+| Discard a suggestion and keep the original value | Select :::image type="icon" source="media/autofill-discard.png"::: **Discard the suggestion**. | <kbd>Delete</kbd> |
+| Change a suggestion | Select **Change** in the suggestion details. | <kbd>F2</kbd> |
+| Accept all suggestions | Select **Keep all** in the upper-right corner of the page. |- |
+| Accept specific suggestions | Select the down arrow next to **Keep all**, clear the checkboxes for suggestions you want to discard, and then select **Keep selected**. |- |
+| Discard all suggestions | Select the down arrow next to **Keep all**, then select **Discard all**. |-|
 
-You can also use the **Keep all** button in the upper right corner of the page to accept or discard suggestions on all fields.
+When you select **Show details**, you can see where the suggested value came from, such as the most frequently or recently used value, or **Clipboard**. For suggestions based on web searches, the details include a link to the source website, which opens in a new browser tab. You can also use the thumbs-up and thumbs-down icons in the suggestion details to provide feedback.
 
-When you leave the page while there are unaccepted suggestions, Copilot asks you to accept or discard suggestions first.
+If you leave the page with unaccepted suggestions, Copilot prompts you to accept or discard them first.
 
 <!--The first time you use Copilot, you're asked to accept the terms to continue.-->
 

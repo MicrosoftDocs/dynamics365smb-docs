@@ -3,7 +3,7 @@ title: Understand Policy Compliance in Expense Agent
 description: Learn how Expense Agent applies real-time expense rules and uses AI to evaluate your organization's natural-language expense policies.
 author: jswymer
 ms.topic: overview
-ms.date: 10/07/2026
+ms.date: 12/03/2026
 ms.author: jswymer
 ms.service: dynamics-365-business-central
 ms.reviewer: solsen
@@ -17,11 +17,7 @@ ms.collection:
 
 [!INCLUDE [online_only](../includes/online_only.md)]
 
-[!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
-
 Expense Agent helps your organization review expenses in two ways. [!INCLUDE [prod_short](../includes/prod_short.md)] checks deterministic expense rules, and Expense Agent can use AI to evaluate natural-language policies. These checks give submitters and approvers information to resolve or assess potential issues.
-
-[!INCLUDE [preview-note](~/../shared-content/shared/preview-includes/production-ready-preview-dynamics365.md)]
 
 ## Understand the difference between rules and policies
 
@@ -38,8 +34,11 @@ Expense Agent helps your organization review expenses in two ways. [!INCLUDE [pr
 - What is appropriate for business meals  
 - Acceptable hotel standards and conditions for exceptions
 
+Deterministic rule checks and AI policy evaluations are separate. An expense can pass its deterministic rules and still be flagged by an AI policy evaluation.
 
-Rules and policies are independent. An expense can pass its deterministic rules and still be flagged by an AI policy evaluation.
+Receipt proof is also distinct from AI policy evaluation. A lost-receipt declaration can satisfy the receipt requirement, so the app's receipt check can show **Compliant**. Business Central still records the declaration expense's **Compliance Status** as **Non-Compliant**, and the report requires approval before posting. Expenses below a configured receipt exemption limit don't need a declaration. Learn more in [Create an expense without a receipt](expense-agent-upload-receipts.md#create-an-expense-without-a-receipt).
+
+An enabled, nonempty policy assigned to a specific category also requires itemization for expenses whose **Expense Detail Required** is **None** or **Participants**. If **Apply Rules** is turned on, missing itemization can block submission. This requirement doesn't make AI evaluation flags blocking. Learn more in [Understand policy-driven itemization](expense-management-categories-rules.md#understand-policy-driven-itemization).
 
 ## Review deterministic rule results
 
@@ -107,9 +106,9 @@ Approvers review current results and decide whether to approve the report or sen
 
 ## Configure policy evaluation
 
-Use the **Configure Expense Agent** assisted setup to enable AI-assisted policy evaluation and record whether your organization allows submitters to run evaluations before submission. For instructions, see [Configure AI-assisted policy evaluation](expense-management-setup.md#configure-ai-assisted-policy-evaluation).
+Use the **Configure Expense Agent** assisted setup to enable AI-assisted policy evaluation and record whether your organization allows submitters to run evaluations before submission. Learn more in [Configure AI-assisted policy evaluation](expense-management-setup.md#configure-ai-assisted-policy-evaluation).
 
-To create and maintain the policies that Expense Agent evaluates, see [Create and manage expense policies](expense-management-categories-rules.md#create-and-manage-expense-policies).
+Learn more in [Create and manage expense policies](expense-management-categories-rules.md#create-and-manage-expense-policies).
 
 ## Understand privacy for policy evaluation
 

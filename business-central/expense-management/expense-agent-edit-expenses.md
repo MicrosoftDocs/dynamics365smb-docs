@@ -3,7 +3,7 @@ title: Review and Edit Expenses in Expense Agent
 description: Review and edit expense details in Expense Agent after AI receipt scanning or manual entry. Update the vendor, amount, category, and other fields.
 author: jswymer
 ms.topic: how-to
-ms.date: 10/02/2026
+ms.date: 12/03/2026
 ms.author: jswymer
 ms.service: dynamics-365-business-central
 ms.reviewer: solsen
@@ -17,11 +17,7 @@ ms.collection:
 
 [!INCLUDE [online_only](../includes/online_only.md)]
 
-[!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
-
 After Expense Agent scans a receipt or you create an expense manually in [!INCLUDE[prod_short](../includes/prod_short.md)], take a moment to review the details and make any corrections. Accurate expenses make the approval process faster and help you stay compliant with company policy.
-
-[!INCLUDE [preview-note](~/../shared-content/shared/preview-includes/production-ready-preview-dynamics365.md)]
 
 ## Edit an expense
 
@@ -46,6 +42,14 @@ After Expense Agent scans a receipt or you create an expense manually in [!INCLU
 > Expense cards show the total as **Amount incl. VAT**. The web and mobile apps don't show or let you edit the VAT breakdown. Learn more in [How Expense Agent captures VAT](expense-agent-upload-receipts.md#how-expense-agent-captures-vat).
 >
 > You can edit an expense as long as it isn't submitted as part of an expense report. After you submit a report, you must wait for it to be sent back before you can make changes.
+
+### Review receipt proof after changing an expense
+
+While preparing an expense with **Create expense without receipt**, check the **Receipt** panel after changing the category, amount, currency, date, or other expense details. The change can alter the receipt requirement or invalidate a generated declaration. If proof is required, attach the original receipt or create and certify a current declaration before finalizing the expense.
+
+You can't use **Remove lost receipt declaration** on a report line linked to a source expense. That declaration belongs to the source expense and can't be deleted through the report. Contact your expense administrator if it needs to be corrected.
+
+Learn more in [Create an expense without a receipt](expense-agent-upload-receipts.md#create-an-expense-without-a-receipt) and [Replace a missing receipt with a declaration in Business Central](expense-management-create-expenses.md#replace-a-missing-receipt-with-a-declaration).
 
 ## Delete an expense
 

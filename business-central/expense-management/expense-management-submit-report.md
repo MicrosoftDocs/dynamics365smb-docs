@@ -3,7 +3,7 @@ title: Create and Submit Expense Reports
 description: Learn how to create expense reports, add expenses, review rule violations, and submit reports for approval in Business Central.
 author: brentholtorf
 ms.topic: how-to
-ms.date: 11/04/2026
+ms.date: 11/19/2026
 ms.author: bholtorf
 ms.service: dynamics-365-business-central
 ms.reviewer: solsen
@@ -13,15 +13,11 @@ ai-usage: ai-assisted
 
 # Create and submit expense reports
 
-[!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
-
 An expense report groups related expenses into a single document that you submit for approval. After approval, the report is posted to the general ledger and reimbursement is processed. This article explains how to create, fill, and submit expense reports in [!INCLUDE[prod_short](../includes/prod_short.md)].
 
 > [!NOTE]
 > Approvals in Expense Management are optional when the agent is not enabled, and can be configured on the **Expense Agent Setup** page.  
 > If you enable the Expense Agent, reports require approval. Submit reports through the web app. Approvers make decisions in the web app or in [!INCLUDE[prod_short](../includes/prod_short.md)]. For reports with an interim approver, complete both approval stages in [!INCLUDE[prod_short](../includes/prod_short.md)].
-
-[!INCLUDE [preview-note](~/../shared-content/shared/preview-includes/production-ready-preview-dynamics365.md)]
 
 ## Create an expense report
 
@@ -81,6 +77,8 @@ Learn more in [Manage travel requests](expense-management-travel-requisitions.md
 
 Releasing the report locks it for editing and prepares it for submission.
 
+Releasing the report doesn't submit or approve the report. Learn more in [Understand report statuses before posting](expense-management-approval-flows.md#understand-report-statuses-before-posting).
+
 1. On the **Expense Report** card, choose the **Release** action, or press <kbd>Ctrl</kbd>+<kbd>F9</kbd>.
 
 To make changes after you release a report, choose **Reopen**.
@@ -89,9 +87,11 @@ To make changes after you release a report, choose **Reopen**.
 
 The following procedures use the approval workflow without Expense Agent. If Expense Agent is enabled, submit or resubmit through the web app instead. Learn more in [Create and submit expense reports in Expense Agent](expense-agent-expense-reports.md).
 
+To compare the submission actions and statuses for each configuration, learn more in [Understand expense report approval flows and statuses](expense-management-approval-flows.md).
+
 1. On the **Expense Report** card, choose **Submit**.
 
-After submission, the report status changes to **Pending Approval**. You can track the status in the **Status** field on the report. When Expense Agent is enabled, an interim approver can be assigned on the submitted **Expense Report** card in [!INCLUDE[prod_short](../includes/prod_short.md)]. Learn more in [Assign an interim approver](expense-management-approve-reports.md#assign-an-interim-approver).
+After submission, the report status changes to **Pending Approval**. You can track the status in the **Status** field on the report. When Expense Agent is enabled, an interim approver can be assigned on the **Expense Report** card in [!INCLUDE[prod_short](../includes/prod_short.md)] before submission on a **Released** report or while the report is **Pending Approval**. Learn more in [Assign an interim approver](expense-management-approve-reports.md#assign-an-interim-approver).
 
 If the report is rejected, review any feedback from the approver. To make changes and resubmit with the approval workflow:
 

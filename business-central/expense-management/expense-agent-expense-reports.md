@@ -17,11 +17,7 @@ ms.collection:
 
 [!INCLUDE [online_only](../includes/online_only.md)]
 
-[!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
-
 Expense Agent allows grouping related expenses together so you can submit them for review and approval as a batch. For example, you might create a report for a specific business trip or a monthly set of expenses. You can add expenses when you create a report or add them later.
-
-[!INCLUDE [preview-note](~/../shared-content/shared/preview-includes/production-ready-preview-dynamics365.md)]
 
 ## Create an expense report
 
@@ -94,6 +90,8 @@ When the report is ready for approval:
 1. Confirm the submission when prompted.  
 
 The report status changes to **Submitted**, and the approver is notified. The report becomes read-only during the review process and is moved from the **Drafts** tab to the **Submitted** tab.
+
+The app's status labels differ from the statuses in Business Central. Learn more in [Compare Business Central and app statuses](expense-management-approval-flows.md#compare-business-central-and-app-statuses).
 
 > [!TIP]
 > Before you submit, check for any policy warnings on your expenses. Resolving issues upfront helps speed up the approval process.

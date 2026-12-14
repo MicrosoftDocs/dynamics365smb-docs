@@ -3,7 +3,7 @@ title: Set Up Expense Management in Business Central
 description: Learn how to configure Expense Agent, policies, payment methods, posting groups, VAT reclaim, and approval workflows for expenses in Business Central.
 author: brentholtorf
 ms.topic: how-to
-ms.date: 11/04/2026
+ms.date: 12/03/2026
 ms.author: bholtorf
 ms.service: dynamics-365-business-central
 ms.reviewer: solsen
@@ -13,11 +13,7 @@ ai-usage: ai-assisted
 
 # Set up expense management
 
-[!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
-
 Before employees can record expenses and submit reports, an administrator must configure expense management features in [!INCLUDE[prod_short](../includes/prod_short.md)]. This article explains the key setup tasks.
-
-[!INCLUDE [preview-note](~/../shared-content/shared/preview-includes/production-ready-preview-dynamics365.md)]
 
 ## Choose your setup path
 
@@ -100,15 +96,27 @@ The following table describes the settings on the **Rule & Controls** FastTab. T
 
 | Field | Description |
 | --- | --- |
-| **Receipt No. Mandatory** | Requires entry of a receipt number for every expense. |
-| **Merchant Name Mandatory** | Requires entry of a merchant name for every expense. |
+| **Receipt No. Mandatory** | Requires entry of a receipt number for expenses other than per diem and mileage. |
+| **Merchant Name Mandatory** | Requires entry of a merchant name for expenses other than per diem and mileage. |
 | **Apply Rules** | Turn on to enforce expense management rules during submission. |
 | **Do Not Allow Expenses Older Than** | Restricts how far back expenses can be dated (for example, `-90D` for 90 days). |
 | **If Expense Is Older Than Allowed** | Choose what happens when an expense falls outside the allowed range: **Warn**, **Require Justification**, or **Block Submission**. This field is hidden by default.|
 | **Check Category/Subcategory Usage** | Turn on to require that expenses use valid category and subcategory combinations during entry. |
 | **Display Anti-Corruption Attestation** | Turn on if your organization requires an attestation message that users must confirm before submitting expenses. |
+| **Allow No Receipt** | Allows users to replace a missing original receipt with a generated declaration and enables category-based receipt exemptions. Off by default. Configure category limits separately. |
 
 To learn how to create rules and policies, go to [Set up expense categories, rules, and policies](expense-management-categories-rules.md). To learn how Business Central applies rules and Expense Agent evaluates policies, go to [How expense policy and rules compliance work](expense-agent-policy-compliance.md).
+
+### Allow expenses without an original receipt
+
+Turn on **Allow No Receipt** only if your organization permits exceptions to its receipt requirements. In **Configure Expense Agent** assisted setup, the setting is under **Receipts**. You can also change it on the **Rule & Controls** FastTab of **Expense Management Setup**.
+
+The setting supports two different cases:
+
+- **Receipt not needed**: The expense amount in local currency is below the category's **Amount Limit for No Receipt**. No declaration is needed. Learn more in [Configure receipt requirements and limits](expense-management-categories-rules.md#configure-receipt-requirements-and-limits).
+- **Lost receipt**: An original receipt is required but unavailable. The user enters a reason and confirms an attestation. Business Central generates and attaches a **No Receipt Declaration** PDF and sets **Compliance Status** to **Non-Compliant**. The report must be approved before posting, even if the usual approval settings are off.
+
+Turning on **Allow No Receipt** doesn't waive other required details, itemization, or expense rules. When the setting is off, users can't create declarations, the app's **Create expense without receipt** action isn't available, and category-based receipt exemptions don't apply.
 
 ### Configure approval settings
 
@@ -176,6 +184,8 @@ Payment methods define how you pay expenses, such as cash, credit card, or compa
 
 Refundable expenses with the **Employee Paid** reimbursement type are reimbursable because employees pay them out of pocket. Expenses with the **Credit Card** or **Company Paid** reimbursement type aren't reimbursed because the company pays them directly. Nonrefundable company-paid amounts create accounting entries to recover money from the employee and appear as a negative **Reimbursable Amount**.
 
+Learn more in [Manage corporate cards and statements](expense-management-corporate-cards.md).
+
 ## Set up posting groups
 
 Posting groups map entities to general ledger accounts. Examples of entities are customers, vendors, items, resources, and sales and purchase documents. Posting groups save time and help avoid mistakes when you post transactions. The transaction values go to the accounts specified in the posting group for that particular entity. Learn more in [Set up posting groups](../finance-posting-groups.md).
@@ -230,6 +240,8 @@ To control the VAT treatment for specific types of expenses, review the VAT defa
 > You only need to set up a workflow if you aren't using Expense Agent. The agent automatically uses a newer way to handle workflows, so you can skip this step.
 
 Administrators configure approval workflows on the **Expense Management Setup** page.
+
+For a comparison of Expense Agent approval, traditional approval, and processing without approval, learn more in [Identify your approval configuration](expense-management-approval-flows.md#identify-your-approval-configuration).
 
 1. [!INCLUDE[open-search](../includes/open-search.md)], enter **Expense Management Setup**, and then choose the related link.
 1. On the **Approval** FastTab, turn on **Use traditional approval workflow**.

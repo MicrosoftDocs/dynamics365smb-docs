@@ -17,11 +17,7 @@ ai-usage: ai-assisted
 
 [!INCLUDE [online_only](../includes/online_only.md)]
 
-[!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
-
 These frequently asked questions (FAQ) describe the AI effect of Expense Agent in [!INCLUDE [prod_short](../includes/prod_short.md)].
-
-[!INCLUDE [preview-note](~/../shared-content/shared/preview-includes/production-ready-preview-dynamics365.md)]
 
 ## What is Expense Agent?
 

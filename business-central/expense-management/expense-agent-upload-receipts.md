@@ -1,9 +1,9 @@
 ---
-title: Upload Receipts and Create Mileage Expenses
-description: Upload receipts to Expense Agent for AI extraction or create mileage expenses with route-based distance calculation in the web app.
+title: Upload Receipts and Create Expenses in Expense Agent
+description: Upload receipts for AI extraction, create mileage expenses, or record expenses without an original receipt under your organization's policy in Expense Agent.
 author: jswymer
 ms.topic: how-to
-ms.date: 11/03/2026
+ms.date: 12/03/2026
 ms.author: jswymer
 ms.service: dynamics-365-business-central
 ms.reviewer: solsen
@@ -17,11 +17,9 @@ ms.collection:
 
 [!INCLUDE [online_only](../includes/online_only.md)]
 
-[!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
-
 When you upload a receipt to Expense Agent in [!INCLUDE[prod_short](../includes/prod_short.md)], AI scans the image and extracts key details like the merchant name, total amount, transaction date, and expense category. If processing succeeds, Expense Agent automatically adds the expense to a draft report. If information is missing or invalid, you can open the expense and correct it. You can also create mileage expenses directly from the dashboard by entering your trip details.
 
-[!INCLUDE [preview-note](~/../shared-content/shared/preview-includes/production-ready-preview-dynamics365.md)]
+If your organization allows it, you can also [create an expense without a receipt](#create-an-expense-without-a-receipt). Depending on the category and amount, you can use a receipt exemption or explain why the original receipt is unavailable.
 
 > [!TIP]
 > Using your phone or tablet? The Expense Agent mobile app lets you capture receipts with your camera, scan documents, and work offline. Learn more in [Use the Expense Agent mobile app](expense-agent-mobile-app.md).
@@ -52,6 +50,34 @@ Report matching uses the expense date and the contents of existing draft reports
 For a draft report linked to an approved travel request, matching uses the request's expected start and end dates instead of the report's calendar month. Receipts dated up to three days before or after the trip can also be considered. If several reports could match, Expense Agent evaluates which report is suitable. Check the assignment after processing and [move the expense to a different report](expense-agent-expense-reports.md#move-an-expense-to-a-different-report) if needed.
 
 Travel-linked reports are available only in environments that support travel requests. Learn more in [Plan and submit travel requests](expense-agent-travel-requests.md).
+
+## Create an expense without a receipt
+
+Use this workflow when you don't have an original receipt. The receipt might be lost, missing, or never provided by the merchant. Although the action is named **Declare lost receipt**, you can use the declaration for any of these situations when your organization allows it.
+
+Your administrator must turn on **Allow No Receipt**, and you must be online with access to the selected company. Mileage and per diem categories use their own workflows and aren't available in this category list.
+
+1. In the web app's **Quick actions** panel, select **Create expense without receipt**. To add the expense to a specific draft report, open that report's menu and select **Add expense without receipt**.
+1. Enter a description, merchant, date, positive amount, and currency, and select an expense category. Complete any other required details.
+1. Wait for the **Receipt** panel to check the requirements for the category and amount.
+1. If the panel shows **No receipt needed**, you can continue without an attachment. You can still select **Add receipt (optional)** if you have supporting proof.
+1. If the panel shows **No receipt attached**, select **Add original receipt** to attach a receipt, or select **Declare lost receipt**.
+1. To create a declaration, enter the reason the original is unavailable and select the certification checkbox. You confirm that the expense has a legitimate business purpose, the information is accurate, and you haven't already claimed reimbursement for it.
+1. If you're creating a declaration, select **Save declaration**. Business Central generates and attaches a **No Receipt Declaration** PDF. Review it in the **Receipt** panel, which shows **Declaration attached**.
+1. Select **Save** to finalize the expense and continue report assignment. Saving a declaration alone doesn't finalize the expense or submit an expense report.
+
+If you select **Save** while a required receipt is still missing, the app can ask you to complete the declaration and select **Certify and finalize** instead.
+
+The **Receipt** panel stays visible even when no attachment is required. The panel distinguishes **No receipt needed**, **No receipt attached**, **Declaration attached**, and **Receipt attached**, so you can check what proof supports the expense.
+
+> [!IMPORTANT]
+> A declaration is replacement proof, not an original receipt. Business Central records the expense's **Compliance Status** as **Non-Compliant**, and the expense report must be approved before posting. The app can show **Compliant** for the receipt check once a declaration is attached. That badge means the receipt requirement is satisfied, not that the declaration is an original receipt or that the report is approved.
+
+Changing the expense details can invalidate a declaration or change whether proof is required. Review the **Receipt** panel again and create a new declaration if prompted. Changing the reason in the declaration dialog clears the certification checkbox, so you must certify the revised reason again.
+
+As you complete the core details, the app saves them to a draft. If you leave the editor or an operation fails, close it and refresh the expense list before creating another expense. Your draft might already exist.
+
+Learn more in [Configure receipt requirements and limits](expense-management-categories-rules.md#configure-receipt-requirements-and-limits) and [Create and submit expense reports](expense-agent-expense-reports.md).
 
 ## Automatic currency conversion
 

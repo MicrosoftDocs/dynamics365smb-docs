@@ -3,7 +3,7 @@ title: Set Up Per Diem and Mileage Allowances
 description: Learn how to configure per diem rates, mileage reimbursement, partial day rules, and meal reductions for expense management in Business Central.
 author: brentholtorf
 ms.topic: how-to
-ms.date: 09/26/2026
+ms.date: 11/19/2026
 ms.author: bholtorf
 ms.service: dynamics-365-business-central
 ms.reviewer: solsen
@@ -13,11 +13,7 @@ ai-usage: ai-assisted
 
 # Set up per diem and mileage allowances
 
-[!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
-
 Organizations that reimburse travel expenses often use standard rates such as per diem for meals and lodging, and mileage rates for the use of private vehicles for business travel. This article explains how to configure these allowances in [!INCLUDE[prod_short](../includes/prod_short.md)].  
-
-[!INCLUDE [preview-note](~/../shared-content/shared/preview-includes/production-ready-preview-dynamics365.md)]
 
 ## Configure mileage
 
@@ -70,13 +66,13 @@ Once per diem rates are configured for all locations, you must define how the sy
 
     | Method | Description |
     | --- | --- |
-    | **None** | Per diem is not used. |
+    | **None** | Per diem amounts aren't calculated. When you approve a travel request that includes per diem, the system still creates a per diem line with a zero amount in each new report. |
     | **Full Calendar Day** | A full per diem is granted only if the employee is away for an entire calendar day (midnight to midnight). |
     | **24-hour Rolling Period** | A full per diem is calculated for every 24-hour block starting from the trip's beginning. The last day qualifies if it meets or exceeds the minimum hours. |
     | **Overnight Stay** | A full per diem is granted only if the employee spends a night away from home and the travel time meets or exceeds the minimum hours. |
 
-2. In the **Per Diem Rounding Precision** field, enter a number to control decimal rounding on per diem amounts.
-3. In the **Minimum Hours for Per Diem** field, enter the minimum hours of travel required to qualify for a full per diem if this is less from 24 hours.
+1. In the **Per Diem Rounding Precision** field, enter a number to control decimal rounding on per diem amounts.
+1. In the **Minimum Hours for Per Diem** field, enter the minimum hours of travel required to qualify for a full per diem if this value is less than 24 hours.
 
 ### Configure partial day rules 
 
@@ -91,6 +87,47 @@ When travel doesn't cover a full day, partial day rules determine the reimbursem
 
 2. In **Min Hours for Partial Per Diem**, enter the minimum hours required to qualify for a partial per diem.
 3. In **Percentage For Partial Day**, enter the percentage of the full per diem to pay for partial days (used with the flat percentage option).
+
+#### Configure rounding precision for partial-day per diem
+
+> [!NOTE]
+> Problem:
+> In some countries, partial-day per diem allowances must be calculated as specific amounts that can't always be represented accurately using a percentage with two decimal places.
+> For example, if the full-day per diem allowance is **54 EUR** and the required partial-day allowance is **25 EUR**, the corresponding percentage is 46.296296...%. When configured as 46.30%, the calculated amount becomes 25.002 EUR.
+> Depending on the applicable allowance and rounding requirements, the calculated amount might not match the amount required by local regulations.
+
+**Resolution**
+
+Expense Agent supports a configurable **Partial Day Rounding Precision** field that allows you to control how calculated partial-day per diem amounts are rounded.
+
+To configure rounding precision:
+
+1. Open **Expense Agent Setup** in Business Central.
+2. Expand the **Allowance** FastTab.
+3. In **Percentage for Partial Day**, specify the percentage used to calculate partial-day allowances.
+4. In **Partial Day Rounding Precision**, enter the required rounding increment, such as:
+   - **0.01** to round to the nearest cent.
+   - **0.10** to round to the nearest tenth.
+   - **1** to round to the nearest whole unit.
+5. Close the setup page to save your changes.
+
+**Example**
+
+With the following configuration:
+
+- Full-day per diem: 54 EUR
+- Percentage for Partial Day: 46.30%
+- Partial Day Rounding Precision: 1
+
+The calculated partial-day amount is 25.002 EUR, which is rounded to **25 EUR**.
+
+The configured precision applies to partial-day per diem calculations regardless of the country-specific allowance selected from **Expense Management Rules**.
+
+**Important:**
+- The setting affects only partial-day per diem calculations.
+- The existing **Per Diem Rounding Precision** setting remains unchanged.
+- If you leave **Partial Day Rounding Precision** empty, Expense Agent continues using the existing calculation behavior.
+- No changes to Expense Management Rules are required.
 
 ### Configure meal reductions 
 
@@ -113,6 +150,22 @@ The per diem detail view shows one line for each day of the trip with the full d
 
 > [!NOTE]
 > If the expense uses a foreign currency, [!INCLUDE [prod_short](../includes/prod_short.md)] automatically converts the per diem amount to the local currency using the configured exchange rate.
+
+### Per diem from approved travel requests
+
+When a travel request with **Per Diem Included** is approved, [!INCLUDE [prod_short](../includes/prod_short.md)] adds one per diem line to each traveler's newly created expense report. Existing reports aren't changed.
+
+To support this process, configure an active expense category with **Expense Detail Required** set to **Per Diem**. Create a rule for that category and the request's **Expense Location**, and add a **Daily Rate** condition. The rule's **Effective Date** must be blank or on or before the date in **Actual Start Date and Time**.
+
+If more than one category qualifies, Business Central selects the first qualifying category in category-code order. Within that category, the latest rule effective on the trip start date determines the daily rate and currency. The request's estimated costs don't determine the per diem amount.
+
+The line inherits the request's location and actual start and end dates and times. Business Central creates the daily per diem entries and calculates the amount using the configured full-day and partial-day methods. If **Full Per-Diem Calculation** is **None**, the line is still created, but its amount is zero.
+
+Approval fails if no qualifying rule exists or the selected rule has no **Daily Rate** condition. Correct the rule setup and try approval again. A request that was awaiting approval remains awaiting approval when this error occurs.
+
+Per diem expenses, like mileage expenses, are exempt from **Receipt No. Mandatory** and **Merchant Name Mandatory**. Rules for these categories can't require a specific merchant. Business Central doesn't treat per diem lines for different travelers on the same travel request as duplicate expenses, but duplicate checks still apply to the same traveler's lines and to lines from different requests.
+
+Learn more in [Manage travel requests](expense-management-travel-requisitions.md).
 
 ### Formulas for all calculation models  
 

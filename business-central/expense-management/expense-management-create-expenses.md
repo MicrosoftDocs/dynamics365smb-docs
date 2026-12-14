@@ -3,7 +3,7 @@ title: Create and Manage Expenses in Business Central
 description: Learn how to record individual expenses, attach receipts, add itemizations and participants, and track per diem and mileage in Business Central.
 author: brentholtorf
 ms.topic: how-to
-ms.date: 11/04/2026
+ms.date: 12/03/2026
 ms.author: bholtorf
 ms.service: dynamics-365-business-central
 ms.reviewer: solsen
@@ -13,13 +13,9 @@ ai-usage: ai-assisted
 
 # Create and manage expenses
 
-[!INCLUDE [preview-banner](~/../shared-content/shared/preview-includes/preview-banner.md)]
-
 If you use Expense Agent when you incur a business expense, you record it in [!INCLUDE[prod_short](../includes/prod_short.md)] as an individual expense. Each expense captures the amount, date, category, and supporting details like receipts or merchant information. After you record expenses, you can add them to an expense report for submission.
 
 However, the agent does almost all of that work for you. The expense user uploads a receipt file in the web app, and the agent handles the rest. Learn more in [Upload receipts and create expenses in Expense Agent](expense-agent-upload-receipts.md).
-
-[!INCLUDE [preview-note](~/../shared-content/shared/preview-includes/production-ready-preview-dynamics365.md)]
 
 This article describes how to enter an expense using [!INCLUDE [prod_short](../includes/prod_short.md)] only.
 
@@ -55,6 +51,26 @@ You can attach receipt images or PDF files to an expense for documentation purpo
 2. Choose **Attachments** pane, choose **Documents**, and then choose **Upload Files**.
 
 If you attach a PDF, a **Preview** FactBox displays the document directly on the expense card.
+
+### Replace a missing receipt with a declaration
+
+If your administrator turns on **Allow No Receipt**, you can create replacement proof when an original receipt isn't available. The expense must be **Open**, must not belong to an expense report, and must not already have an original receipt attached.
+
+Use **No Receipt** if the receipt is lost, missing, or the merchant never provided one. Although Business Central records the type as **Lost Receipt**, the option isn't limited to receipts you previously had and lost.
+
+1. Create or open the expense and complete its details, including the expense user, date, description, and amount.
+1. In **Reason Receipt Is Unavailable**, explain why you don't have the original receipt.
+1. Select **No Receipt**.
+1. Confirm that the original receipt is unavailable and that the expense information is accurate.
+1. Review the generated **No Receipt Declaration** PDF in the expense attachments.
+
+Business Central sets **No Receipt Type** to **Lost Receipt** and **Compliance Status** to **Non-Compliant**. The PDF is replacement proof, not an original receipt. The expense report must be approved before posting, even if the usual approval settings are off.
+
+Changes to details such as the category, date, description, merchant, currency, amount, justification, or reason invalidate the declaration. Select **No Receipt** again and confirm the declaration before releasing the expense. Release is blocked if the declaration is missing or no longer current.
+
+If you find the original receipt before the expense is added to a report, select **Cancel No Receipt**, confirm, and then attach the original receipt. The expense must be **Open**. Business Central blocks release if both an original receipt and a lost-receipt declaration remain on the expense.
+
+For small expenses, your category might allow **Receipt not needed** instead. This exemption doesn't require a declaration. Learn more in [Configure receipt requirements and limits](expense-management-categories-rules.md#configure-receipt-requirements-and-limits).
 
 ### Add itemizations
 

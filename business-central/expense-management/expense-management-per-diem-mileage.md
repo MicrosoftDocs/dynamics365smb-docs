@@ -92,6 +92,47 @@ When travel doesn't cover a full day, partial day rules determine the reimbursem
 2. In **Min Hours for Partial Per Diem**, enter the minimum hours required to qualify for a partial per diem.
 3. In **Percentage For Partial Day**, enter the percentage of the full per diem to pay for partial days (used with the flat percentage option).
 
+#### Configure rounding precision for partial-day per diem
+
+> [!NOTE]
+> Problem:
+> In some countries, partial-day per diem allowances must be calculated as specific amounts that can't always be represented accurately using a percentage with two decimal places.
+> For example, if the full-day per diem allowance is **54 EUR** and the required partial-day allowance is **25 EUR**, the corresponding percentage is 46.296296...%. When configured as 46.30%, the calculated amount becomes 25.002 EUR.
+> Depending on the applicable allowance and rounding requirements, the calculated amount might not match the amount required by local regulations.
+
+**Resolution**
+
+Expense Agent supports a configurable **Partial Day Rounding Precision** field that allows you to control how calculated partial-day per diem amounts are rounded.
+
+To configure rounding precision:
+
+1. Open **Expense Agent Setup** in Business Central.
+2. Expand the **Allowance** FastTab.
+3. In **Percentage for Partial Day**, specify the percentage used to calculate partial-day allowances.
+4. In **Partial Day Rounding Precision**, enter the required rounding increment, such as:
+   - **0.01** to round to the nearest cent.
+   - **0.10** to round to the nearest tenth.
+   - **1** to round to the nearest whole unit.
+5. Close the setup page to save your changes.
+
+**Example**
+
+With the following configuration:
+
+- Full-day per diem: 54 EUR
+- Percentage for Partial Day: 46.30%
+- Partial Day Rounding Precision: 1
+
+The calculated partial-day amount is 25.002 EUR, which is rounded to **25 EUR**.
+
+The configured precision applies to partial-day per diem calculations regardless of the country-specific allowance selected from **Expense Management Rules**.
+
+**Important:**
+- The setting affects only partial-day per diem calculations.
+- The existing **Per Diem Rounding Precision** setting remains unchanged.
+- If you leave **Partial Day Rounding Precision** empty, Expense Agent continues using the existing calculation behavior.
+- No changes to Expense Management Rules are required.
+
 ### Configure meal reductions 
 
 If meals are provided during travel, for example, at a conference, or you had a business lunch with clients, the per diem amount can be reduced.

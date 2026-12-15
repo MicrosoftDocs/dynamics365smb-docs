@@ -6,7 +6,7 @@ ms.author: bholtorf
 ms.reviewer: v-soumramani
 ms.topic: how-to
 ms.search.keywords: data exchange, data exchange definition, data exchange mapping
-ms.search.form: 1210, 1211, 1213, 1214, 1215, 1216, 1217
+ms.search.form: 1210_Primary, 1211, 1213, 1214, 1215, 1216, 1217
 ms.date: 10/16/2025
 ms.service: dynamics-365-business-central
 ms.custom: bap-template

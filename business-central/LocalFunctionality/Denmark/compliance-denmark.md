@@ -3,14 +3,14 @@ title: Compliance with the bookkeeping act in Denmark
 description: Learn how Business Central complies with the bookkeeping act in Denmark.
 author: altotovi
 ms.topic: article
-ms.devlang: al
 ms.search.keywords: bookkeeping, law, compliance, e-vat, e-document, nemhandel, denmark, dk
 ms.search.form: 
-ms.date: 10/08/2026
+ms.date: 12/15/2026
 ms.author: altotovi
 ms.service: dynamics-365-business-central
 ms.reviewer: bholtorf
 ai-usage: ai-assisted
+ms.custom: bap-template
 ---
 
 # Compliance with the bookkeeping act in Denmark
@@ -18,12 +18,12 @@ ai-usage: ai-assisted
 [!INCLUDE[prod_short](../../includes/prod_short.md)] (cloud) is registered as a digital bookkeeping system in Denmark.  
 
 > [!IMPORTANT]
-> Dynamics 365 Business Central is registered as a digital bookkeeping system only as a standard solution without customizations (as-is). If the system is customized, it is on partner or customer to prove that this system is still a standard solution, as Microsoft can't provide opinion if customizations break parts of a digital bookkeeping system DBA certified.  
+> [!INCLUDE [prod_short](../../includes/prod_short.md)] is registered as a digital bookkeeping system only as a standard solution without customizations (as-is). If the system is customized, the partner or customer must prove that the system is still a standard solution. Microsoft can't provide an opinion if customizations break parts of a DBA certified digital bookkeeping system.  
 
 Registration certificate is based on cf. §4 subsection 1 of the executive order no. 98 of January 26, 2023, regarding the notification and registration of digital standard bookkeeping systems according to which the digital standard bookkeeping system [!INCLUDE[prod_short](../../includes/prod_short.md)], has been registered by the Danish Business Authority on December 21, 2023, with the **registration number fob467715**.  
 
 > [!NOTE]
-> The following document doesn't provide official documentation in the process of certification with DBA. This is just an explanation that Dynamics 365 Business central complies all requirements and eventually instruction for partners or customers if they want to certify their solution outside of Microsoft.  
+> This article explains how [!INCLUDE [prod_short](../../includes/prod_short.md)] complies with all requirements and offers instruction for partners or customers who might want to certify their solution outside of Microsoft. This article doesn't provide official documentation in the process of certification with DBA.  
 
 ## How does [!INCLUDE[prod_short](../../includes/prod_short.md)] ensure compliance?
 
@@ -133,13 +133,13 @@ The digital standard bookkeeping system supports the automatic sending and recei
 
 **How does [!INCLUDE[prod_short](../../includes/prod_short.md)] comply?**
 
-[Electronic invoicing functionality](../../finance-edocuments-overview.md) in [!INCLUDE[prod_short](../../includes/prod_short.md)] provides the possibility to generate electronic analogs of business documents (customer invoices or customer credit memo) in required formats (OUOUBL and Peppol BIS) and perform post-processing of generated electronic documents, for example, send it to various destinations, as well as, to import vendor electronic documents (vendor invoices or vendor credit memo) into the system from various external sources. As users need to send electronic documents directly, they can do it via Access Point service provider(s) where [!INCLUDE[prod_short](../../includes/prod_short.md)] is acting as transportation layer for sending created PEPPOL and OIOUBL standard compliant XML e-invoices as well as receiving, parsing, and importing XML received in before-mentioned formats as required by the law. In this scenario [!INCLUDE[prod_short](../../includes/prod_short.md)] e-documents exchange functionality works by the 4-corner model.  
+[Electronic invoicing functionality](../../finance-edocuments-overview.md) in [!INCLUDE[prod_short](../../includes/prod_short.md)] lets you generate electronic analogs of business documents (customer invoices or customer credit memo) in required formats (OUOUBL and Peppol BIS) and post-process generated electronic documents. For example, send them to various destinations, or import vendor electronic documents (vendor invoices or vendor credit memo) from various external sources. If you need to send electronic documents directly, you can use an access point service provider where [!INCLUDE[prod_short](../../includes/prod_short.md)] acts as the transportation layer for sending created PEPPOL and OIOUBL standard compliant XML e-invoices. You can also use the providers to receive, parse, and import XML received in the before-mentioned formats as required by law. In this scenario, [!INCLUDE[prod_short](../../includes/prod_short.md)] e-document exchange uses the 4-corner model.  
 
-Messaging is based on combination of synchrony and asynchrony API communication with an Access Point Service Provider. All types of information regarding ability to process incoming invoices, and business users’ notifications of approval or rejections of documents, are working based on predefined proper message processing. Learn more in [Set up electronic invoicing with NemHandel](how-to-edocuments-nemhadel.md).  
+Messaging combines synchronous and asynchronous API communication with an access point service provider. All types of information about the ability to process incoming invoices, and user notifications about document approvals or rejections work based on predefined proper message processing. Learn more in [Set up electronic invoicing with NemHandel](how-to-edocuments-nemhadel.md).
 
 ### Annex 2, 3, a  
 
-**Requirement**: The digital standard bookkeeping system supports the possibility of reconciling the company's bookkeeping with the company's bank account by importing a CSV file with bank entries into the bookkeeping system.
+**Requirement**: The digital standard bookkeeping system supports reconciling the company's bookkeeping with the company's bank account by importing a CSV file with bank entries into the bookkeeping system.
 
 **How does [!INCLUDE[prod_short](../../includes/prod_short.md)] comply?**
 
@@ -206,7 +206,7 @@ But more important is that [!INCLUDE[prod_short](../../includes/prod_short.md)] 
 
 A key element in educating users about [!INCLUDE[prod_short](../../includes/prod_short.md)] pages and concepts is the tour. A tour is a sequence of teaching tips. Teaching tips can be defined at the page level, the page teaching tip, and be followed by teaching tips at the control level, the control teaching tips.
 
-It's also possible to connect the system with the community support and instructions using the link to the **Community** in the **Help** pane. It's also possible to add more content through users’ or partner’s content, but this extending requires another configuration.
+You can also connect the system with the community support and instructions by using the **Community** link in the **Help** pane. You can also add user or partner content, but that option requires more configuration.
 
 ### Annex 2, 6, a – c  
 
@@ -218,7 +218,9 @@ It's also possible to connect the system with the community support and instruct
 
 **How does [!INCLUDE[prod_short](../../includes/prod_short.md)] comply?**
 
-[!INCLUDE[prod_short](../../includes/prod_short.md)] supports generation of Standard Audit File for Tax (SAF-T) in XML format introduced by the Danish Bookkeeping Act in July 2022 according to schema defined by “_Danish SAF-T Financial data, version 1.0_”, published by Erhvervsstyrelsen, 11/2022. [!INCLUDE[prod_short](../../includes/prod_short.md)] also can load existing SAF-T files got from external systems and keep in inside the database as a file. Learn more in [Export the SAF-T audit file format in Denmark](how-to-use-saft-audit-files-export.md).
+[!INCLUDE[prod_short](../../includes/prod_short.md)] supports generation of Standard Audit File for Tax (SAF-T) in XML format introduced by the Danish Bookkeeping Act in July 2022 according to schema defined by “_Danish SAF-T Financial data, version 1.0 and 2.1_”, published by Erhvervsstyrelsen, 11/2022. Learn more in [Select the SAF-T version](how-to-use-saft-audit-files-export.md#select-the-saf-t-version). 
+
+[!INCLUDE[prod_short](../../includes/prod_short.md)] also loads existing SAF-T files from external systems and keeps them in the database as a file. Learn more in [Export the SAF-T audit file format in Denmark](how-to-use-saft-audit-files-export.md).
 
 ### Annex 2, 7, a
 

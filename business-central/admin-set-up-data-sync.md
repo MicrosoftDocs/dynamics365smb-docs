@@ -65,7 +65,7 @@ The next step is to enable tables and fields for synchronization.
 
 ## Specify the source company in a cross-environment scenario
 
-If the source company is in a different environment than the subsidiary, there are a few extra steps to create the connection. The connection uses a registered Microsoft Entra application to read data from the source environment. Because synchronization only connects to environments in the same Microsoft Entra tenant, you register a single-tenant application.
+If the source company is in a different environment than the subsidiary, there are a few extra steps to create the connection. The connection uses a registered Microsoft Entra ID application to read data from the source environment. Because synchronization only connects to environments in the same Microsoft Entra tenant, you register a single-tenant application. The application can authenticate with either a client secret or a certificate. We recommend that you use a certificate because it's harder to leak than a secret and you can use a longer validity period. Learn more about credentials in Microsoft Entra in [Add and manage application credentials in Microsoft Entra ID](/entra/identity-platform/how-to-add-credentials?tabs=certificate).
 
 There are three parts:
 
@@ -74,7 +74,7 @@ There are three parts:
 1. Connect the subsidiary to the source environment.
 
 > [!NOTE]
-> Someone who is both a Microsoft Entra tenant admin and has access to Business Central in the source environment must complete steps 1 and 2. Granting admin consent requires tenant admin rights, and enabling the app in the source environment requires Business Central access there.
+> Someone who is both a Microsoft Entra tenant admin and has access to [!INCLUDE [prod_short](includes/prod_short.md)] in the source environment must complete steps 1 and 2. Granting admin consent requires tenant admin rights, and enabling the app in the source environment requires [!INCLUDE [prod_short](includes/prod_short.md)] access there.
 
 ### Register an application in Microsoft Entra
 
@@ -86,10 +86,17 @@ There are three parts:
 1. Choose **Register**.
 1. On the app's API permissions page, choose **Add a permission**, then **Dynamics 365 Business Central**, then choose **Application permissions**, **API.ReadWrite.All**, and then add the permission.
 1. Choose **Grant admin consent** for your organization, and then confirm.
-1. On the **Certificates & secrets** page, choose **New client secret**, enter a description and expiry, and then add it.
+1. On the **Certificates & secrets** page, add a credential for the app by using one of the following options:
+
+   * **Client secret:** Choose **New client secret**, enter a description and an expiration data, and then add the secret. 
 
    > [!IMPORTANT]
    > Copy the value in the secret's **Value** field immediately and store it safely. You can't retrieve it after you leave the page. Enter it in the cross-environment setup. Renew the secret before it expires, or synchronization stops.
+
+   * **Certificate:** On the **Certificates** tab, choose **Upload certificate**, select the public part of the certificate (a .cer, .pem, or .crt file), enter a description, and then add the certificate.
+
+   > [!IMPORTANT]
+   > Keep the matching .pfx or .p12 file, which contains the private key, and its password. You upload that file in the cross-environment setup. The thumbprint of the uploaded certificate must match the thumbprint shown on the **Certificates** tab. Upload a new certificate before it expires, otherwise synchronization stops.
 
 1. On the **Overview** page, copy the **Application (client) ID**.
 
@@ -126,14 +133,21 @@ Complete these steps in the subsidiary environment.
    * **Source Environment**: the name of the source [!INCLUDE [prod_short](includes/prod_short.md)] environment.
    * **Source Company**: the company in the source environment to read from.
    * **Client ID**: the application (client) ID of the registered app.
-   * **Client Secret**: the secret value you copied. It's stored securely and isn't shown again.
+   * **Authentication Type**: choose **Client Secret** or **Certificate**, depending on the credential you added to the app registration.
+      * If you chose **Client Secret**, enter the secret value you copied. It's stored securely and isn't shown again.
+      * If you chose **Certificate**, in the **Certificate** field, choose the assist-edit button (...), and then select the .pfx or .p12 file that contains the private key. If the file is password protected, enter the password in the **Certificate Password** field. Now verify that the certificate thumbprint matches the thumbprint of the certificate registered for the app in Microsoft Entra, and check the **Certificate Expiration Date**. The certificate and its password are stored securely. You can't download the certificate again.
+
+      > [!NOTE]
+      > [!INCLUDE [prod_short](includes/prod_short.md)] rejects the file if it can't read it. For example, if the password is incorrect or you uploaded a file type other than .pfx or .p12, if it doesn't contain a private key, or if the certificate expired.
 
 1. Choose **Next**, and then optionally choose **Test connection** to verify that you can reach the source.
 1. Choose **Finish** to save the connection. You can turn on Enable Data Synchronization right away.
 
 After you set up the connection, the rest of the setup, including enabling tables and fields, coupling, initial synchronization, and import/export is the same as for same-environment synchronization.
 
-To change the source or credentials later, run the **Cross-environment setup** action again. To remove the connection and its stored credentials and return to same-environment synchronization, choose **Clear cross-environment setup**.
+To change the source or credentials later, run the **Cross-environment setup** action again. For example, to renew credentials, enter a new client secret or upload a new certificate. You can also switch between client secret and certificate authentication. When you save one type of credential, [!INCLUDE [prod_short](includes/prod_short.md)] removes the stored credential of the other type.
+
+If the connection uses a certificate, the **Master Data Management Setup** page shows the **Source Certificate Expiration Date** field. Upload a new certificate before this date to keep synchronization running.
 
 ## Enable or disable tables and fields
 

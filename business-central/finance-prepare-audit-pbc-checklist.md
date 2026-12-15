@@ -5,7 +5,7 @@ author: brentholtorf
 ms.author: bholtorf
 ms.reviewer: bholtorf
 ms.topic: reference
-ms.date: 12/14/2026
+ms.date: 12/15/2026
 ms.search.keywords: audit, PBC, prepared by client, year-end, reconciliation, audit evidence
 ms.service: dynamics-365-business-central
 ms.custom: bap-template
@@ -17,6 +17,32 @@ ai-usage: ai-assisted
 Use reports and pages in [!INCLUDE[prod_short](includes/prod_short.md)] to gather financial records for your year-end audit. This article maps typical *prepared by client (PBC)* checklist requests to reports, ledger entries, and setup information that you can use as supporting evidence.
 
 The mapping covers the general ledger, cash and banking, accounts receivable, accounts payable, inventory, and controls that apply across these areas. Some requests need separate documents, such as bank-issued statements, accounting policies, and management's estimate calculations.
+
+## Why auditors can trust posted general ledger entries
+
+All financial statements and trial balance reports in [!INCLUDE [prod_short](includes/prod_short.md)] are based on data in posted general ledger entries. To help ensure that the data is trustworthy, you can't delete posted entries. And, although you can edit some of the data, such as dimension values, you can't change data that's key for an audit. For example, you can't change the original account, amount, or posting date.
+
+You can, however, fix mistakes in posted entries. To correct an error, you must post a new transaction, such as a reversal or an adjusting journal entry. [!INCLUDE [prod_short](includes/prod_short.md)] appends the new transaction to the original entry, and information in the original entry stays unchanged so that you have a reliable audit trail. Each posting is also recorded in a G/L register, which identifies the entry number range, source code, user who posted the transaction, and date. Auditors can use the **General Ledger Entries** and **G/L Registers** pages to trace every adjustment back to the original posting.
+
+> [!NOTE]
+> If your auditor asks for technical evidence about how we define tables and system audit fields, Microsoft publishes the [!INCLUDE [prod_short](includes/prod_short.md)] application source code in our [BCApps](https://aka.ms/bcapps) public repository on GitHub. To collect that evidence, you might need help from a developer.
+
+### Useful system fields on general ledger entries
+
+System-generated fields on general ledger entries help your auditor trace related entries, review when entries were recorded, and identify the users associated with them. The following table maps these fields to audit procedures and control reviews.
+
+| Field | What it tells you | Audit use |
+| --- | --- | --- |
+| **Transaction No.** | Groups entries from the same posting event. | **Completeness, occurrence, and accuracy:** Review related entries together, investigate gaps in the transaction sequence, and trace postings to source documents and supporting calculations. |
+| **Created At** | The date and time the entry was created, rather than its accounting date. | **Completeness and cut-off:** Analyze when entries were recorded. Compare with **Posting Date** to identify entries created after year-end but posted to the audit period. |
+| **Created By** | The security identifier of the user who created the entry. | **Accountability and access reviews:** Associate entry creation with a user account and investigate unusual posting activity. |
+| **System Created By User Name** and **System Created By Full Name** | The current user name and full name associated with the creator's security identifier. | **Occurrence testing and segregation of duties:** Identify the account associated with a sampled entry and compare its activity with assigned responsibilities. The creator isn't necessarily the preparer or approver. |
+| **Modified At** | The date and time of the entry's latest modification. | **Change review and cut-off:** Identify entries changed after year-end for further investigation. This field doesn't show what changed or provide a full change history. |
+| **System Modified By User Name** and **System Modified By Full Name** | The current user name and full name associated with the user who last modified the entry. | **Change traceability and accountability:** Identify the account associated with the latest change and review relevant change logs, workflow history, and approval records. |
+
+Accountability and segregation of duties are control considerations, not standalone financial statement assertions. Use these fields with supporting documents and control evidence; they don't by themselves prove that transactions are complete, valid, accurate, or approved.
+
+The user-name and full-name fields are available from [!INCLUDE[prod_short](includes/prod_short.md)] 2026 release wave 2. The fields look up current user details rather than preserve names as they were when an entry was created or changed.
 
 ## Business roles in the data collection process
 
@@ -71,7 +97,7 @@ Start with the trial balance and detailed entries. Use the same reporting period
 | Dimension structures and usage. | [Dimensions](https://businesscentral.dynamics.com/?page=536), [Dimension Values](https://businesscentral.dynamics.com/?page=537), and [General Ledger Entries](https://businesscentral.dynamics.com/?page=20) pages. | Export the relevant dimensions and values. Use entry details or an analysis view to show how dimensions were used. A list of dimension definitions alone doesn't demonstrate their use on transactions. |
 | Manual journals and posting users. | [General Ledger Entries](https://businesscentral.dynamics.com/?page=20) and [G/L Registers](https://businesscentral.dynamics.com/?page=116) pages. | Filter by the audit period and the journal source codes used in your company. Use register information to identify the posting user. Gather preparation and approval evidence separately where required; the posting user isn't necessarily the preparer or approver. |
 | Reconciliation of customer and vendor ledgers to the G/L. | [Reconcile Cust. and Vend. Accs.](https://businesscentral.dynamics.com/?report=33) report. | Compare net changes for the same period and investigate highlighted differences. Supplement the report with year-end customer and vendor balances. |
-| Reconciliation of fixed assets to the G/L. | Use fixed asset reports, such as[Fixed Asset Book Value 01](https://businesscentral.dynamics.com/?report=5605) and [Fixed Asset Book Value 02](https://businesscentral.dynamics.com/?report=5606), and [General Ledger Entries](https://businesscentral.dynamics.com/?page=20) page. | Compare acquisition costs, accumulated depreciation, and net book values for the relevant depreciation book with the mapped G/L accounts. Explain differences, including transactions that aren't integrated with the G/L.<br><br>Learn more about tracing transactions and reviewing fixed assets in [Analyze general ledger transactions](finance-how-to-analyze-gl-entries.md) and [Fixed asset reports](fa-reports.md). |
+| Reconciliation of fixed assets to the G/L. | Use fixed asset reports, such as [Fixed Asset Book Value 01](https://businesscentral.dynamics.com/?report=5605) and [Fixed Asset Book Value 02](https://businesscentral.dynamics.com/?report=5606), and [General Ledger Entries](https://businesscentral.dynamics.com/?page=20) page. | Compare acquisition costs, accumulated depreciation, and net book values for the relevant depreciation book with the mapped G/L accounts. Explain differences, including transactions that aren't integrated with the G/L.<br><br>Learn more about tracing transactions and reviewing fixed assets in [Analyze general ledger transactions](finance-how-to-analyze-gl-entries.md) and [Fixed asset reports](fa-reports.md). |
 | Movement schedules for equity, retained earnings, and accruals. | [Trial Balance by Period](https://businesscentral.dynamics.com/?report=38) report and [Financial Reports](https://businesscentral.dynamics.com/?page=108) page. | Use starting balances and period-end balances to support a rollforward. Add transaction detail or a separate schedule when the auditor needs movements classified by type.<br><br>Learn more about reconciliation and account movements in [Reconcile Cust. and Vend. Accs.](reports/report-33.md) and [Trial Balance by Period](reports/report-38.md).|
 
 For year-end cut-off checks, compare the dates in the **Posting Date**, **Created At**, and **Modified At** fields on the general ledger entries. The **Created At** and **Modified At** fields are system audit fields that record when an entry was created and last modified, rather than the accounting date assigned to it. You can't edit their values. Use them to identify entries created or changed after year-end with a posting date in the audit period. 

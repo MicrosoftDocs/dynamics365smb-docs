@@ -36,12 +36,12 @@ Microsoft doesn't have a contractual obligation with Pagero and Avalara. You mus
 ## Pagero service
 
 1. On the **E-Document Service** page, change the **Service Integration** to **Pagero**.
-2. On the **E-Document Service** page, select the **Setup Service Integration** action.  
-3. On the **E-Document External Connection Setup** page, select the **Open OAuth 2.0 setup** action to open the **OAuth 2.0 Setup** page.  
+2. On the **E-Document Service** page, select the **Set up service integration** action.  
+3. On the **Pagero Connection Setup** page, select the **Open OAuth 2.0 setup** action to open the **OAuth 2.0 Setup** page.  
 4. On the **OAuth 2.0 setup** page, select the **Request Authorization Code** action. You're redirected to the external service authorization webpage and prompted to sign-in.
 5. Copy the authorization code into the **Enter Authorization Code** field.  
 6. Select **Refresh Access Token** to make sure that you can refresh the token.
-7. On the **E-Document External Connection Setup** page, fill in the following fields:
+7. On the **Pagero Connection Setup** page, fill in the following fields:
 
     | Field name | Description |
     |---|---|
@@ -56,7 +56,7 @@ Microsoft doesn't have a contractual obligation with Pagero and Avalara. You mus
 ## Avalara service
 
 1. On the **E-Document Service** page, change the **Service Integration** to **Avalara**.  
-2. On the **E-Document Service** page, select the **Setup Service Integration** action.  
+2. On the **E-Document Service** page, select the **Set up service integration** action.  
 3. On the **Avalara Connection Setup** page, enter the **Client ID** and **Client Secret** fields. In the **Send Mode** field, choose the **Production**, **Test**, or **Certification** option, based on your plans.
 4. Select the **Select Avalara Company Id** action, and choose the company. Make sure you fill in the **Company Name** and **Company ID** fields.  
 5. Select the **Select Avalara Mandate** action, and select the right **E-Document Service**, and then choose the **Country Mandate** code on the **Avalara Mandate List** page.
@@ -66,7 +66,7 @@ Microsoft doesn't have a contractual obligation with Pagero and Avalara. You mus
 ## Logiq service
 
 1. On the **E-Document Service** page, change the **Service Integration** to **Logiq**. 
-2. On the **E-Document Service** page, select the **Setup Service Integration** action.  
+2. On the **E-Document Service** page, select the **Set up service integration** action.  
 3. On the **Logiq Connection Setup** page, enter tokens to the **Client ID** and **Client Secret** fields, and then choose the **Environment** as **Pilot** or **Production**.
 4. Run the **User Setup** action and enter your credentials. Choose the **API Engine** (Engine 1 or Engine 3) based on the instructions from the provider.
 5. Select the **Get Tokens** to access tokens for the current user.
@@ -75,17 +75,17 @@ Microsoft doesn't have a contractual obligation with Pagero and Avalara. You mus
 ## SignUp service (ExFlow)
 
 1. On the **E-Document Service** page, change the **Service Integration** to **ExFlow E-Invoicing**.  
-2. On the **E-Document Service** page, select the **Setup Service Integration** action.  
-3. On the **Logiq Connection Setup** page, enter the **Client ID** and **Client Secret** fields and the **Authentication URL** to specify the URL to connect to Microsoft Entra.  
+2. On the **E-Document Service** page, select the **Set up service integration** action.  
+3. On the **SignUp Connection Setup** page, enter the **Client ID** and **Client Secret** fields and the **Authentication URL** to specify the URL to connect to Microsoft Entra.  
 4. Fill in the **Service URL** field with the URL you got from your provider. In the **Environment Type** field, specify whether you want to use it for test or production.
 5. Run the **Open Onboarding** action to start the onboarding process with your provider in a new browser window.  
 6. Continue with the [nonservice provider setup steps](finance-how-setup-edocuments-external.md).
 
-## B2BRouter service
+## B2Brouter service
 
-1. On the **E-Document Service** page, change the **Service Integration** to **B2BRouter**.  
-2. On the **E-Document Service** page, select the **Setup Service Integration** action.
-3. On the **B2BRouter Connection Setup** page, enter the **API-KEY** to specify the key you'll use for your B2BRouter environment and the **ProjectID** field to specify the project name for the B2BRouter environment.
+1. On the **E-Document Service** page, change the **Service Integration** to **B2Brouter**.  
+2. On the **E-Document Service** page, select the **Set up service integration** action.
+3. On the **B2Brouter Setup** page, enter the **API Key** to specify the key you'll use for your B2Brouter environment and the **Project** field to specify the project name for the B2Brouter environment.
 4. If you want to use this connector in sandbox mode, select the **Staging Mode** field.  
 5. Continue with the [nonservice provider setup steps](finance-how-setup-edocuments-external.md).
 

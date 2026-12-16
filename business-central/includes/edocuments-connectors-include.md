@@ -10,4 +10,4 @@ To begin your setup, follow the steps in [E-document core app](../finance-how-se
 
 1. Select the ![Lightbulb that opens the Tell Me feature.](../media/ui-search/search_small.png "Tell me what you want to do") icon, enter **E-Document Services**, and then select the related link.
 2. In the **Service Integration** field, select one of the integration codes that are offered for the endpoint service setup.
-3. Select **Setup Service Integration**.
+3. Select **Set up service integration**.

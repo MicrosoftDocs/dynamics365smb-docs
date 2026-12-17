@@ -7,9 +7,10 @@ ms.author: bholtorf
 ms.topic: how-to
 ms.search.keyword: prepayment
 ms.search.form: 314, 459, 460, 664
-ms.date: 06/17/2025
+ms.date: 12/16/2026
 ms.service: dynamics-365-business-central
 ms.custom: bap-template
+ai-usage: ai-assisted
 ---
 
 # Set up prepayments
@@ -46,6 +47,14 @@ The prepaid amount belongs to the buyer until they receive the goods or services
     * **Purch. Prepayments Account**  
 
 If you don't already have general ledger accounts for prepayments, you can open the **G/L Account List** page from the relevant account field.  
+
+### VAT setup for sales prepayments
+
+Sales lines normally use the customer's **VAT Bus. Posting Group** and the item's **VAT Prod. Posting Group** to select their VAT posting setup.
+
+For prepayments, the line's **Gen. Bus. Posting Group** and **Gen. Prod. Posting Group** select the applicable **General Posting Setup** line and its **Sales Prepayments Account**. The prepayment VAT setup combines the sales line's **VAT Bus. Posting Group** with that account's **VAT Prod. Posting Group**.
+
+When the sales line requires prepayment, the **VAT Calculation Type** must match in both VAT setups. A mismatch can prevent you from adding an item to the order.
 
 ## To set up number series for prepayment documents  
 

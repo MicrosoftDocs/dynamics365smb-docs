@@ -35,7 +35,7 @@ Before you import a file, make sure your data exchange definition maps at least 
 |Billing Period End Date     | End of the period the usage record charges for.        | Required.       |
 |Quantity     | The usage quantity that pricing is calculated from.        | Required to bill a non-zero amount.       |
 |Customer ID     | Identifies the customer at the supplier.        | Required only if you turn on **Create Customers** in the [Generic Import Settings](../masterdata/suppliers.md#settings-on-the-supplier) for the supplier.       |
-|Price / Cost     | The supplier's unit price for the usage.        | Required only if you turn on the **Unit Price from Import** toggle in the [Usage Data Suppliers](../masterdata/suppliers.md) settings.       |
+|Price / Cost     | The supplier's unit price for the usage.        | Required only if you turn on the **Sales Prices from Import** toggle in the [Usage Data Suppliers](../masterdata/suppliers.md) settings.       |
 |Product ID     | The supplier's identifier for the product or service the usage relates to.        | Optional. Used only to detect and connect available service objects; it doesn't affect billing.       |
 |Currency     | The currency the usage data was recorded in.        | Optional. If left blank, [!INCLUDE [prod_short](../../includes/prod_short.md)] uses the subscription contract's currency.       |
 
@@ -97,11 +97,11 @@ The purchasing side refers to when **Vendor** is selected in the **Partner** fie
 The customer price calculation, on the other hand, depends mainly on two things:
 
 * The value in the **Usage Based Pricing** field of the [subscription lines](../masterdata/service-commitments.md) for the usage data.
-* The setting of the **Unit Price from Import** field at the [Usage data suppliers](../masterdata/suppliers.md).
+* The setting of the **Sales Prices from Import** field at the [Usage data suppliers](../masterdata/suppliers.md).
 
-If you turn on the **Unit Price from Import** toggle in the supplier settings, the import file must contain this data. In addition, the [data exchange definition](../masterdata/dataexchangedefinitions.md) must take this information into account. In this case, price calculation doesn't happen because the supplier of the usage data includes the sales prices, and this toggle overrides price calculation.
+If you turn on the **Sales Prices from Import** toggle in the supplier settings, the import file must contain this data. In addition, the [data exchange definition](../masterdata/dataexchangedefinitions.md) must take this information into account. In this case, price calculation doesn't happen because the supplier of the usage data includes the sales prices, and this toggle overrides price calculation.
 
-If you don't turn on the **Unit Price from Import** toggle, one of the following methods for customer pricing is used:
+If you don't turn on the **Sales Prices from Import** toggle, one of the following methods for customer pricing is used:
 
 * Usage Quantity
 * Fixed Quantity
@@ -214,7 +214,7 @@ The connections between subscriptions and subscription lines are always made thr
 
 ## Usage Data Billing Metadata
 
-The **Usage Data Billing Metadata** page contains the data that serves as the basis for billing. Depending on how you set up the subscription lines, customer usage data is generated for each vendor usage data. In addition, customer pricing and the updating of prices in the subscription lines happens here in the last processing step. Customer pricing depends on the setting in the **Unit Price from Import** field on the **Usage Data Suppliers** page. To learn more, go to [Usage Data Suppliers](../masterdata/suppliers.md).
+The **Usage Data Billing Metadata** page contains the data that serves as the basis for billing. Depending on how you set up the subscription lines, customer usage data is generated for each vendor usage data. In addition, customer pricing and the updating of prices in the subscription lines happens here in the last processing step. Customer pricing depends on the setting in the **Sales Prices from Import** field on the **Usage Data Suppliers** page. To learn more, go to [Usage Data Suppliers](../masterdata/suppliers.md).
 
 ## Related information
 

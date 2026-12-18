@@ -4,11 +4,12 @@ description: Import customers and companies from or export to Shopify.
 author: brentholtorf
 ms.author: bholtorf
 ms.reviewer: bholtorf
-ms.date: 12/01/2026
+ms.date: 12/17/2026
 ms.topic: how-to
 ms.service: dynamics-365-business-central
 ms.search.form: 30105, 30106, 30107, 30108, 30109, 
 ms.custom: bap-template
+ai-usage: ai-assisted
 ---
 
 # Synchronize customers and companies
@@ -163,7 +164,7 @@ If you use B2B in Shopify, you can create companies in addition to customers. Yo
 
 The Shopify Connector imports all company locations, including billing address, payment terms, and tax IDs, which it uses for automatic entity mapping. You can view this information on the **Shopify Company Locations** page, which you open by choosing the **Shopify Locations** action on the **Shopify Companies** or **Shopify Company Card** page. The first imported location is used to create the customer and add address information and other fields on the **Customer Card** page. This location is marked as the **Default**.
 
-When you import a Shopify company, you get the associated payment terms for each company location. If the Shopify Connector is configured to update the customer, it uses the payment term from the default location. It's important that the corresponding record exists on the **Shopify Payment Terms Mapping** page.
+If the default company location has payment terms, the connector maps them to the customer's **Payment Terms Code** when it creates a customer or your settings allow an update. Map the corresponding Shopify payment terms on the **Shopify Payment Terms Mapping** page. Learn more about the mapping and order due dates in [Payment terms mapping](synchronize-orders.md#payment-terms-mapping).
 
 Whether you import companies from Shopify in bulk or when you import orders, use the settings in the following table to manage the process.
 
@@ -196,9 +197,14 @@ When you export a customer as a Shopify company, the **Company ID** field is fil
 |**Auto Create B2B Catalog**| Enable this option if you want to create a catalog that includes all products. The connector creates a catalog for each exported company and fills in the **Customer No.** field so that the catalog uses that customer's pricing context. Turn on the **Sync Prices** toggle and choose the **Sync Prices** action to publish the calculated prices. Before you enable synchronization, review the calculation conditions and catalog settings in [Price synchronization for B2B](synchronize-prices.md#price-synchronization-for-b2b).|
 |**Company Tax ID Mapping**| Specifies if company tax details are stored in the **Registration Number** or the **VAT Registration No.** field.|
 
-The Company Location feature in Shopify allows merchants to define default payment terms. When you export customer information as a Shopify company, payment term details transfer to Shopify and are stored in the default company location if:
-* The **Payment Term** field in the **Customer Card** contains a value.
-* A corresponding record is located in the **Shopify Payment Terms Mapping** page.
+When you export a customer as a Shopify company, the connector uses the customer's **Payment Terms Code** to find an entry on the **Shopify Payment Terms Mapping** page for the shop. If it finds a matching entry, the connector sends the corresponding Shopify payment terms as the company location's default payment terms. The **Is Primary** setting doesn't control this mapping. Learn how to configure the mapping in [Payment terms mapping](synchronize-orders.md#payment-terms-mapping).
+
+Before you export customers as B2B companies or company locations, check that the matching entry uses payment terms that Shopify supports for company locations:
+
+- **NET**, with a period of 7, 15, 30, 45, 60, or 90 days.
+- **FULFILLMENT**, for payment due on fulfillment.
+
+Shopify also supports no payment terms for a company location, which means payment is due immediately. The **RECEIPT** and **FIXED** types aren't supported as company-location defaults.
 
 Shopify Connector lets you export customers from [!INCLUDE [prod_short](../includes/prod_short.md)] as additional B2B company locations in Shopify. When you use the **Sell-to Customer** and **Bill-to Customer** fields on the company location level, you get more flexibility and convenience for managing customer information across both applications. 
 Learn more at [How the connector chooses which customer to use](synchronize-orders.md#how-the-connector-chooses-which-customer-to-use).

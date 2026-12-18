@@ -4,7 +4,7 @@ description: Set up and run import and processing of sales orders from Shopify.
 author: brentholtorf
 ms.author: bholtorf
 ms.reviewer: bholtorf
-ms.date: 10/14/2026
+ms.date: 12/17/2026
 ms.topic: how-to
 ms.search.form: 30110, 30111, 30112, 30113, 30114, 30115, 30121, 30122, 30123, 30128, 30129, 30150, 30151, 30145, 30147, 30168
 ms.service: dynamics-365-business-central
@@ -149,21 +149,42 @@ The location mapping is required to fill in the **Location Code** for sales docu
 
 ### Payment terms mapping
 
-The payment mapping is used in the following cases:
+Use payment terms mapping to connect Shopify payment terms with the **Payment Terms Code** in [!INCLUDE[prod_short](../includes/prod_short.md)]. The connector uses the mapping differently for company defaults, imported orders, and exported invoices.
 
-- Defining the payment term code and due date when you import orders.
-- Exporting posted sales invoices to Shopify.
-- Importing and exporting payment terms details in a B2B company.
+|Workflow|How the connector uses the mapping|
+|---|---|
+|Import a B2B company location.|Uses the default company location's Shopify payment terms to find the mapping entry for the shop and get the customer's **Payment Terms Code**. Learn more in [Important settings when importing B2B companies from Shopify](synchronize-customers.md#important-settings-when-importing-b2b-companies-from-shopify).|
+|Export a customer as a B2B company location.|Finds the first entry with the customer's **Payment Terms Code**. The mapped Shopify payment terms must support company-location defaults. Learn more in [Important settings when exporting B2B companies to Shopify](synchronize-customers.md#important-settings-when-exporting-b2b-companies-to-shopify).|
+|Create a sales document from a Shopify order.|Matches the order's payment terms **Type** and **Name** to get the **Payment Terms Code**.|
+|Export a posted sales invoice with a remaining amount.|Finds the first entry with the invoice's **Payment Terms Code**. Only if no matching entry exists does the connector use the **Is Primary** entry for the shop.|
+
+To configure the mapping:
 
 1. Choose the ![Lightbulb that opens the Tell Me feature 1.](../media/ui-search/search_small.png "Tell me what you want to do") icon, enter **Shopify Shops**, and then choose the related link.
-1. Select the shop for which you want to configure the mapping of payment terms to open the **Shopify Shop Card** page.
-1. Choose the **Payment Terms Mapping** action to open the **Shopify Payment Terms Mapping**.
-1. Choose the **Refresh** action to import all payment terms defined in Shopify.
-1. Enter the **Payment Terms Code** with the corresponding payment term in [!INCLUDE[prod_short](../includes/prod_short.md)].
-1. Turn on the **Is Primary** toggle for the **Fixed Date** entry. When you export posted sales invoices, this setting lets you transfer the exact due date from [!INCLUDE[prod_short](../includes/prod_short.md)] to the order in Shopify. To learn more, go to [Export posted sales invoices to Shopify](#export-posted-sales-invoices-to-shopify)
+2. Select the shop for which you want to configure payment terms mapping to open the **Shopify Shop Card** page.
+3. Choose the **Payment Terms Mapping** action to open the **Shopify Payment Terms Mapping** page.
+4. Choose the **Refresh** action to import the payment terms from Shopify. The **Type**, **Name**, and **Description** fields describe the Shopify payment terms.
+5. In the **Payment Terms Code** field, choose the corresponding payment terms in [!INCLUDE[prod_short](../includes/prod_short.md)].
+6. To use the invoice's exact due date as a fallback when exporting a posted sales invoice with a remaining amount, select the **Is Primary** checkbox on the **Fixed Date** entry. This fallback applies only when no entry matches the invoice's **Payment Terms Code**. This setting doesn't affect company synchronization or order import.
 
-> [!NOTE]  
-> Shopify Connector keeps the due date from a Shopify order (such as for the payment terms **Fixed Date** or **Within X days**) in the sales document, regardless of the mapping. For payment terms without a set due date (such as **Due on receipt** or **Due on fulfillment**), the Connector calculates the due date using the formula from the mapped payment term. If no mapping exists, the customer's payment term applies. If that's also missing, the due date defaults to the document date.
+#### Due dates on imported orders
+
+The connector imports a due date only when a Shopify order has exactly one payment schedule and that schedule has a due date. If the order has no schedules, multiple schedules, or a single schedule without a due date, the connector doesn't import a due date. When the connector creates the sales document, it copies any imported due date first. It then applies any matching payment terms mapping, whether or not it imported a date:
+
+- If the Shopify payment terms map to a **Payment Terms Code**, [!INCLUDE[prod_short](../includes/prod_short.md)] recalculates the **Due Date** from the **Document Date** and the mapped payment terms. This calculation takes precedence over any imported date.
+- If the Shopify payment terms map to a blank **Payment Terms Code**, [!INCLUDE[prod_short](../includes/prod_short.md)] sets the **Due Date** to the **Document Date**, replacing any imported date.
+- If the Shopify payment terms aren't mapped, the connector keeps any imported due date. Without an imported due date, the customer's payment terms determine the due date. Without customer payment terms, the due date is the document date.
+
+#### Payment terms on exported invoices
+
+To run the **Sync Posted Invoices to Shopify** report, configure at least one mapping entry for the shop with a nonblank **Payment Terms Code** or select the **Is Primary** checkbox on an entry. This requirement doesn't mean that each invoice must have a **Payment Terms Code**.
+
+The connector sends payment terms only for invoices with a remaining amount, including partially paid invoices. For these invoices, the selected mapping's **Type** determines which date the connector sends to Shopify:
+
+- **FIXED** sends the posted invoice's **Due Date**.
+- **NET** sends the posted invoice's **Document Date**, which Shopify uses with the payment period of the selected Shopify payment terms.
+
+To transfer the invoice's exact due date, use a mapping with the **FIXED** type. Marking that entry as **Is Primary** only makes it a fallback. An entry that matches the invoice's **Payment Terms Code** takes precedence.
 
 ### Staff-to-salesperson mapping
 
@@ -535,7 +556,7 @@ You can export posted sales invoices to Shopify so that buyers can sign in to Sh
 
 You can export posted sales invoices to Shopify as orders by using the **Sync Posted Invoices to Shopify** action on the Shopify Shop Card page, or you can use Tell Me search to find it. You can also run the report by using the job queue.
 
-To enable the capability for a specific shop, go to the **Shopify Shop Card** page and turn on the **Posted Invoice Sync** toggle. You also need to configure the **Payment Terms Mapping**.
+To enable the capability for a specific shop, go to the **Shopify Shop Card** page and turn on the **Posted Invoice Sync** toggle. Configure payment terms for the exported orders as described in [Payment terms mapping](#payment-terms-mapping).
 
 The sync includes invoices under the following conditions:
 

@@ -1,13 +1,14 @@
 ---
 title: Order subcontracting
-description: Learn how to create subcontracting purchase orders from production orders or by using the subcontracting worksheet, and how to print dispatch lists.
+description: Learn how to create, receive, and invoice subcontracting purchase orders, print dispatch lists, and undo receipts.
 author: brentholtorf
 ms.author: bholtorf
 ms.reviewer: bholtorf
 ms.topic: how-to
 ms.search.keywords: subcontracting, production order, purchase order, dispatch list, worksheet
 ms.search.form: 99001504, 99000886, 50, 99000831
-ms.date: 09/04/2026
+ms.date: 12/18/2026
+ai-usage: ai-assisted
 ms.service: dynamics-365-business-central
 ms.custom: bap-template
 
@@ -103,35 +104,36 @@ In addition to the purchase order and production order, you can print a subcontr
 4. On the request page, specify your selection and output options.
 5. Choose **Print** or **Preview** to print or send the report.
 
-## Post subcontracting purchase orders
+## Receive subcontracting orders
 
-After subcontracting purchase orders are created, they can be posted. Receiving the order posts a capacity ledger entry to the production order, and invoicing the order posts the direct cost of the purchase order to the production order.
+Receiving a subcontracting order posts a capacity ledger entry to the production order. Depending on the location setup, you can receive directly from the purchase order, with a warehouse receipt, or with an inventory put-away.
 
-1. Choose the ![Lightbulb that opens the Tell Me feature.](media/ui-search/search_small.png "Tell me what you want to do") icon, enter **Purchase Orders**, and then select the related link.
+### Receive from a purchase order
+
+Use the purchase order to receive subcontracted work when the location doesn't require warehouse receipt or put-away processing.
+
+1. Choose the ![Lightbulb that opens the Tell Me feature.](media/ui-search/search_small.png "Tell me what you want to do") icon, enter **Purchase Orders**, and then choose the related link.
 2. Open a purchase order that was created from a production order routing or from the subcontracting worksheet.
 
     On the purchase order lines, the **Prod. Order No.**, **Prod. Order Line No.**, **Operation No.**, and **Work Center No.** fields are filled in with information from the source production order.
 
-3. Choose the **Post** action.
+3. On the purchase order lines, in the **Qty. to Receive** field, enter the quantity to receive.
+4. If the item uses serial or lot tracking, assign or verify the tracking information for the final-operation output before you post the receipt.
+5. Choose the **Post** action, and then choose **Receive**.
 
-When the purchase is posted as received, an output journal entry is automatically posted for the production order if the subcontract operation is the last operation on the production order routing.
+When you receive the final operation on the production order routing, [!INCLUDE [prod_short](includes/prod_short.md)] also posts output for the production order.
 
 > [!CAUTION]
 > Posting output automatically for an ongoing production order when subcontracted items are received might not be desired. The expected output quantity that is posted might differ from the actual quantity, and the posting date of the automatic output can be misleading.
 >
 > To avoid that the expected output of a production order is posted when subcontract purchases are received, make sure the subcontracted operation isn't the last one. Alternatively, insert a new last operation for the final output quantity.
 
-When the purchase order is posted as invoiced, the direct cost of the purchase order is posted to the production.
-
-> [!IMPORTANT]
-> You must invoice subcontracting purchase orders from the order itself. You can't use the **Get Receipt Lines** or **Get Order Lines** actions on a separate purchase invoice to invoice subcontracting orders. This restriction ensures that costs are assigned correctly to the production order.
-
 > [!NOTE]
 > Expected costs are only managed for item transactions, not for immaterial transaction types such as capacity posted via subcontract purchase orders. Posting a receipt might trigger posting of output, but these transactions are separate, and the expected cost of output is calculated independently.
 
 ### Receive subcontracting output with a warehouse receipt
 
-Use a warehouse receipt when the purchase order location requires receipt processing. Release the subcontracting purchase order, and then select **Create Whse. Receipt** on the order or use the **Get Source Documents** action on the **Warehouse Receipt** page to retrieve the order. Enter the quantity to receive and post the warehouse receipt. Learn more at [Receive items with warehouse receipts](warehouse-how-receive-items.md).
+Use a warehouse receipt when the purchase order location requires receipt processing. Release the subcontracting purchase order, and then choose the **Create Whse. Receipt** action on the order or use the **Get Source Documents** action on the **Warehouse Receipt** page to retrieve the order. Enter the quantity to receive and post the warehouse receipt. Learn more in [Receive items with warehouse receipts](warehouse-how-receive-items.md).
 
 If the item uses serial or lot tracking, assign or verify the tracking information for the final-operation output before you post the warehouse receipt. Intermediate operations don't support item tracking.
 
@@ -145,18 +147,18 @@ The posting result depends on the routing operation:
 Use an inventory put-away when the purchase order location requires put-away processing but doesn't require warehouse receipts.
 
 1. Open the released subcontracting purchase order.
-2. Select the **Create Inventory Put-away/Pick...** action.
+2. Choose the **Create Inventory Put-away/Pick...** action.
 3. Open the inventory put-away that [!INCLUDE [prod_short](includes/prod_short.md)] creates.
-4. Enter the quantity in the **Qty. to Handle** field. If the location uses bins, verify or assign the **Bin Code**. You can split the quantity across multiple put-away lines to use more than one bin.
-5. For the final routing operation, if the item uses serial or lot tracking, verify the tracking information that comes from the production order. Intermediate-operation lines don't support item tracking.
-6. Select the **Post** action.
+4. In the **Qty. to Handle** field, enter the quantity to receive. If the location uses bins, verify or assign a value in the **Bin Code** field. You can split the quantity across multiple put-away lines to use more than one bin.
+5. For the final routing operation, if the item uses serial or lot tracking, assign or verify the tracking information. Intermediate-operation lines don't support item tracking.
+6. Choose the **Post** action.
 
 You can post part of the quantity and create another inventory put-away for the remainder.
 
 The posting result depends on the routing operation:
 
 - For the final operation, posting records the production output and capacity. It also creates the related item ledger entries, value entries, and warehouse entries.
-- For an intermediate operation, posting records capacity only. The put-away line retains its displayed quantity but has a zero base quantity. Posting doesn't create item ledger entries, value entries, or warehouse entries.
+- For an intermediate operation, posting records capacity only. Posting doesn't create item ledger entries, value entries, or warehouse entries.
 
 ## Undo subcontracting receipts
 
@@ -173,6 +175,32 @@ This action creates an identical line with the opposite sign in the **Quantity**
 
 > [!IMPORTANT]
 > If posting the subcontracting receipt consumed components because of the flushing method, the undo action doesn't revert the consumption transactions. To reverse these transactions, use an output journal or the **Reverse Production Order Transaction** action. Learn more in [Reverse and correct production order transactions](production-cancel-production-orders-that-have-consumption.md).
+
+## Invoice subcontracting orders
+
+Invoicing subcontracted work posts the direct cost to the production order. You can invoice received work from the subcontracting purchase order or use a separate purchase invoice, subject to the item-tracking restriction in [Invoice subcontracting receipts separately](#invoice-subcontracting-receipts-separately).
+
+### Invoice from a purchase order
+
+After you receive the subcontracted work, follow these steps to invoice it:
+
+1. Open the subcontracting purchase order.
+2. On the purchase order lines, review the **Qty. to Invoice** field. Change the quantity if you want to invoice only part of the received work.
+3. Choose the **Post** action, and then choose **Invoice**.
+
+> [!NOTE]
+> For serial-tracked output from the final subcontracting operation, the **Qty. to Invoice (Base)** field isn't available on the **Item Tracking Lines** page. [!INCLUDE [prod_short](includes/prod_short.md)] fills in the **Qty. to Invoice** field on the purchase order line automatically, but you can change the quantity. You can't select specific output serial numbers to invoice.
+
+### Invoice subcontracting receipts separately
+
+You can invoice uninvoiced subcontracting receipts on a separate purchase invoice by using the **Get Receipt Lines** action. This method lets you combine receipts from multiple subcontracting purchase orders for the same vendor and currency.
+
+You can't use **Get Receipt Lines** for the final routing operation when the item has an **Item Tracking Code**, including serial or lot tracking. Intermediate operations post capacity rather than physical item output, so they don't require copying item tracking to the invoice.
+
+Learn more about creating the invoice in [Use the Get Receipt Lines action](purchasing-how-to-combine-receipts.md#use-the-get-receipt-lines-action).
+
+> [!IMPORTANT]
+> The **Get Order Lines** action remains unsupported for subcontracting orders. You also can't use the **Cancel**, **Correct**, or **Create Corrective Credit Memo** actions to automatically reverse a posted separate purchase invoice that contains subcontracting lines.
 
 ## Restrictions and validations
 

@@ -5,10 +5,11 @@ author: brentholtorf
 ms.author: bholtorf
 ms.reviewer: bholtorf
 ms.topic: how-to
-ms.date: 10/14/2026
+ms.date: 12/18/2026
 ms.custom: bap-template
 ms.search.form: 30118, 30119, 30120, 30101, 30102 
 ms.service: dynamics-365-business-central
+ai-usage: ai-assisted
 ---
 
 # Troubleshooting the Shopify and Business Central synchronization
@@ -119,9 +120,34 @@ Choose the **Retrieved Shopify Data** action on one of the following pages:
 
 ## Reset sync
 
-For optimal performance, the connector imports only customers, products, and orders that were created or changed after the last synchronization. On the **Shopify Shop Card** page, there are functions that change the date/time of the last synchronization, or completely reset it. This function ensures that all data synchronizes, rather than just the changes since the last sync.
+For optimal performance, the connector checks for customers, products, orders, and companies that were created or changed in Shopify after the last synchronization. To check an earlier period for data to import from Shopify, use a reset action on the **Shopify Shop Card** page to move the starting point to an earlier date and time. Then run the corresponding synchronization.
 
-This function only applies to syncs from Shopify to [!INCLUDE[prod_short](../includes/prod_short.md)]. It can be useful if you need to restore deleted data such as products, customers, or deleted orders.
+Reset actions apply only to synchronization from Shopify to [!INCLUDE[prod_short](../includes/prod_short.md)]. Saving a new starting point doesn't run synchronization.
+
+### Reimport a product from Shopify
+
+For example, to reimport a product that was last changed in Shopify at 10:00, set the starting point to 09:59 on the same date. The connector also checks other products for the shop that were created or updated after 09:59, not just the product you want to reimport. An earlier starting point doesn't guarantee that the connector reimports a product whose local data is already current.
+
+1. Choose the ![Lightbulb that opens the Tell Me feature.](../media/ui-search/search_small.png "Tell me what you want to do") icon, enter **Shopify Shops**, and then choose the related link.
+2. Select the shop to open the **Shopify Shop Card** page.
+3. Confirm that the **Sync Item** field is set to **From Shopify**.
+4. Choose the **Reset Products Sync** action.
+5. On the **Reset Sync to** page, enter the **Date** and **Time** just before the product's last change in Shopify.
+6. Choose **OK** to save the starting point.
+7. Choose the **Sync Products** action.
+8. After synchronization finishes, open the **Shopify Products** page and check the product's information.
+
+### Reset synchronization from Shopify for other data
+
+Use the same steps to set an earlier date and time for customers, orders, or B2B companies. Choose the corresponding reset action, and then run the synchronization action.
+
+|Data|Reset action|Synchronization action|
+|---|---|---|
+|Customers|**Reset Customer Sync**|**Sync Customers**|
+|Orders|**Reset Orders Sync**|**Sync Orders**|
+|B2B companies|**Reset Company Sync**|**Sync Companies**|
+
+The shop's import settings and synchronization filters still apply.
 
 ## Request the access token
 

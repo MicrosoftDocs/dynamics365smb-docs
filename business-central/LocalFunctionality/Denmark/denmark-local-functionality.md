@@ -4,7 +4,7 @@ description: The following article provides links that describe local functional
 author: sorenfriisalexandersen
 ms.topic: article
 ms.search.keywords: Denmark, local, DK, Danish
-ms.date: 10/08/2026
+ms.date: 12/18/2026
 ms.author: bholtorf
 ms.service: dynamics-365-business-central
 ms.reviewer: bholtorf
@@ -61,14 +61,18 @@ The following articles describe the local functionality in the Danish version of
 
 ## Future legislation requirements being investigated
 
-- Carbon footprint information with the OIOUBL e-invoicing format - **Planned for 2026 release wave 2**
+- **Upcoming changes related to the Danish Bookkeeping Act**
 
-Currently, there are no additional upcoming regulatory features or requirements. For any additional upcoming regulatory features, submit a [Regulatory Feature Alert](https://forms.office.com/pages/responsepage.aspx?id=v4j5cvGGr0GRqy180BHbRwkeauYiJKZOpJ0CtKuVmJlURURaMlQ4Rk05UFY4NkVEOTA0MUU5WThXSC4u).
+  Microsoft is committed to ensuring that Dynamics 365 Business Central continues to meet the requirements of the Danish Bookkeeping Act and maintains its registration as a compliant digital bookkeeping system in Denmark. We're actively working to address the evolving regulatory requirements established by the Danish authorities and to implement the necessary changes in Business Central.
+
+  As part of this ongoing effort, Microsoft plans to introduce updated SAF-T functionality in **January 2027**, followed by additional changes to address new regulatory requirements taking effect in **March 2027** and **January 2028**.
+
+  We recognize the importance of these changes for our customers and partners and are committed to providing timely information and guidance to support their preparation and transition. We'll communicate further details about the planned changes, their impact, and any required actions as implementation plans and regulatory requirements are finalized.
 
 ## Related information
 
-- [Work with [!INCLUDE[prod_short](../../includes/prod_short.md)]](../../ui-work-product.md)    
-- [Country/regional availability and supported languages](/dynamics365/business-central/dev-itpro/compliance/apptest-countries-and-translations)  
+[Work with [!INCLUDE[prod_short](../../includes/prod_short.md)]](../../ui-work-product.md)  
+[Country/regional availability and supported languages](/dynamics365/business-central/dev-itpro/compliance/apptest-countries-and-translations)   
 
 ## [!INCLUDE[prod_short](../../includes/free_trial_md.md)]
 
